@@ -43,6 +43,8 @@ function isValidMicroclimateEntry(item: unknown): item is MicroclimateEntry {
   return (
     typeof r.id === 'number' &&
     typeof r.date === 'string' &&
+    typeof r.adjustmentAction === 'string' &&
+    typeof r.note === 'string' &&
     typeof r.indoorTemp === 'number' &&
     Number.isFinite(r.indoorTemp) &&
     typeof r.indoorHumidity === 'number' &&
@@ -175,6 +177,26 @@ export function App() {
     });
   };
 
+  const handleImportBackup = (payload: {
+    microclimate?: MicroclimateEntry[];
+    workLogs?: WorkLogEntry[];
+  }) => {
+    const validMc = (payload.microclimate ?? [])
+      .filter(isValidMicroclimateEntry)
+      .map((item, idx) => ({ ...item, id: BASE_DATA.microclimate.length + idx + 1, isCustom: true }));
+    const validWl = (payload.workLogs ?? [])
+      .filter(isValidWorkLogEntry)
+      .map((item, idx) => ({ ...item, id: BASE_DATA.workLogs.length + idx + 1, isCustom: true }));
+    setCustomMicroclimate(validMc);
+    setCustomWorkLogs(validWl);
+    try {
+      window.localStorage.setItem(STORAGE_KEY_MC, JSON.stringify(validMc));
+      window.localStorage.setItem(STORAGE_KEY_WL, JSON.stringify(validWl));
+    } catch {
+      // ignore
+    }
+  };
+
   const handleResetCustomData = () => {
     setCustomMicroclimate([]);
     setCustomWorkLogs([]);
@@ -228,6 +250,7 @@ export function App() {
             onDeleteMicroclimate={handleDeleteMicroclimate}
             onAddWorkLog={handleAddWorkLog}
             onDeleteWorkLog={handleDeleteWorkLog}
+            onImportBackup={handleImportBackup}
             onResetCustomData={handleResetCustomData}
             hasCustomEntries={customMicroclimate.length > 0 || customWorkLogs.length > 0}
           />
@@ -236,7 +259,7 @@ export function App() {
         {activeTab === 'qr' && <QrPlaquesSection onOpenSpecies={handleOpenSpecies} />}
       </main>
 
-      <footer className="no-print mt-14 border-t border-hairline bg-surface">
+      <footer className="no-print mt-14 border-t border-hairline bg-surface pb-16 md:pb-0">
         <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-6 text-xs text-muted sm:flex-row sm:items-center sm:justify-between sm:px-6">
           <div>
             <div className="font-semibold text-ink">{PROJECT_METADATA.instituteName}</div>

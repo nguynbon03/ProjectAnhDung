@@ -145,9 +145,34 @@ export function SpeciesDatabaseSection({
       </div>
 
       {/* Main Master-Detail Layout */}
-      <div className="grid gap-8 lg:grid-cols-12">
-        {/* Left Sidebar: Species Index */}
-        <aside className="no-print space-y-2 lg:col-span-3">
+      <div className="grid gap-6 lg:grid-cols-12 lg:gap-8">
+        {/* Mobile/Tablet Quick Horizontal Species Selector (1-Tap Switching) */}
+        <div className="no-print -mx-4 flex gap-2 overflow-x-auto px-4 pb-1 lg:hidden">
+          {filteredSpecies.map((sp) => {
+            const isSelected = sp.id === activeSpecies.id;
+            return (
+              <button
+                key={sp.id}
+                type="button"
+                onClick={() => {
+                  onSelectSpecies(sp.id);
+                  setDetailTab('part1');
+                  setLightboxIndex(null);
+                }}
+                className={`shrink-0 rounded border px-3 py-2 text-left text-xs font-semibold whitespace-nowrap transition-colors ${
+                  isSelected
+                    ? 'border-emerald bg-emerald text-white'
+                    : 'border-hairline bg-surface text-ink'
+                }`}
+              >
+                {sp.commonName}
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Desktop Left Sidebar: Grouped Species Index */}
+        <aside className="no-print hidden space-y-2 lg:col-span-3 lg:block">
           {filteredSpecies.length === 0 ? (
             <div className="rounded border border-dashed border-hairline-strong bg-surface p-5 text-center text-sm text-muted">
               Không tìm thấy loài phù hợp với từ khóa “{query}”.
