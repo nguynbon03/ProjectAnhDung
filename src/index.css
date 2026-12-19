@@ -1,19 +1,28 @@
 @import "tailwindcss";
 
-@layer base {
-  :root {
-    --surface-paper: #F8F9F6;
-    --surface-card: #FFFFFF;
-    --ink-primary: #173428;
-    --ink-secondary: #4A5D54;
-    --accent-emerald: #1F6E43;
-    --border-hairline: #DDE4DC;
-  }
+@theme {
+  --color-paper: #FAF8F4;
+  --color-paper-subtle: #F2EFE9;
+  --color-surface: #FFFFFF;
+  --color-ink: #162B22;
+  --color-ink-body: #2A3F36;
+  --color-muted: #53665D;
+  --color-emerald: #1B5E3A;
+  --color-emerald-hover: #14492C;
+  --color-emerald-tint: #ECF4EF;
+  --color-terracotta: #B8502D;
+  --color-terracotta-tint: #FBF1ED;
+  --color-humidity: #1E5AA8;
+  --color-hairline: #E3E1D8;
+  --color-hairline-strong: #CCC9BE;
+}
 
+@layer base {
   body {
     font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif;
-    background-color: var(--surface-paper);
-    color: var(--ink-primary);
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   }
 
   .font-serif-sci {

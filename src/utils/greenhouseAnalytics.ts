@@ -39,7 +39,7 @@ export interface MicroclimateSummary {
   count: number;
   avgIndoorTemp: number;
   avgOutdoorTemp: number;
-  avgTempDiff: number; // outdoor - indoor (positive = cooler inside)
+  avgTempDiff: number;
   avgIndoorHumidity: number;
   avgOutdoorHumidity: number;
   adjustedCount: number;
@@ -75,8 +75,6 @@ export function computeMicroclimateSummary(entries: MicroclimateEntry[]): Microc
       peakEntry = e;
     }
   }
-  const maxIndoorTemp = peakEntry.indoorTemp;
-  const maxIndoorTempDate = peakEntry.date;
   const minIndoorTemp = Math.min(...entries.map((e) => e.indoorTemp));
 
   return {
@@ -87,10 +85,17 @@ export function computeMicroclimateSummary(entries: MicroclimateEntry[]): Microc
     avgIndoorHumidity: Number((sumInH / n).toFixed(1)),
     avgOutdoorHumidity: Number((sumOutH / n).toFixed(1)),
     adjustedCount,
-    maxIndoorTemp,
-    maxIndoorTempDate,
+    maxIndoorTemp: peakEntry.indoorTemp,
+    maxIndoorTempDate: peakEntry.date,
     minIndoorTemp,
   };
+}
+
+export function formatTempDelta(outdoorTemp: number, indoorTemp: number): string {
+  const diff = Number((outdoorTemp - indoorTemp).toFixed(1));
+  if (diff > 0) return `−${diff.toFixed(1)}°C`;
+  if (diff < 0) return `+${Math.abs(diff).toFixed(1)}°C`;
+  return '0.0°C';
 }
 
 export function computeMonthlySurvivalSeries(plots: SurvivalPlot[]) {
@@ -105,7 +110,7 @@ export function computeMonthlySurvivalSeries(plots: SurvivalPlot[]) {
     };
     plots.forEach((p) => {
       row[p.plot] = p.months[m];
-      row[`${p.plot}_pct`] = Number(((p.months[m] / p.initialCount) * 100).toFixed(1));
+      row[`${p.plot}_pct`] = p.initialCount > 0 ? Number(((p.months[m] / p.initialCount) * 100).toFixed(1)) : 0;
     });
     return row;
   });
@@ -132,8 +137,8 @@ export function computeMonthlyGrowthAverages(rows: PlantGrowthRow[], plotFilter 
 
 export function formatCsvCell(val: unknown): string {
   const str = val === null || val === undefined ? '' : String(val);
-  // Prevent CSV formula injection (=, +, -, @) when opened in Excel
-  const safe = /^[=+\-@]/.test(str) ? `'${str}` : str;
+  // Prevent CSV/Excel formula injection including leading whitespace/tab/CR prefixes
+  const safe = /^[\s\t\r]*[=+\-@]|^[\t\r]/.test(str) ? `'${str}` : str;
   if (/[",\n\r]/.test(safe)) {
     return `"${safe.replace(/"/g, '""')}"`;
   }
@@ -158,4 +163,12 @@ export function isValidViDate(input: string): boolean {
   if (m < 1 || m > 12 || d < 1 || d > 31 || y < 2020 || y > 2035) return false;
   const dt = new Date(y, m - 1, d);
   return dt.getFullYear() === y && dt.getMonth() === m - 1 && dt.getDate() === d;
+}
+
+export function normalizeViDate(input: string): string {
+  const match = /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(input.trim());
+  if (!match) return input.trim();
+  const d = match[1].padStart(2, '0');
+  const m = match[2].padStart(2, '0');
+  return `${d}/${m}/${match[3]}`;
 }

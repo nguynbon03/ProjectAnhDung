@@ -37,12 +37,36 @@ interface RawBundle {
 
 const BASE_DATA = rawGreenhouse as RawBundle;
 
-function readStoredArray<T>(key: string): T[] {
+function isValidMicroclimateEntry(item: unknown): item is MicroclimateEntry {
+  if (!item || typeof item !== 'object') return false;
+  const r = item as Record<string, unknown>;
+  return (
+    typeof r.id === 'number' &&
+    typeof r.date === 'string' &&
+    typeof r.indoorTemp === 'number' &&
+    Number.isFinite(r.indoorTemp) &&
+    typeof r.indoorHumidity === 'number' &&
+    Number.isFinite(r.indoorHumidity) &&
+    typeof r.outdoorTemp === 'number' &&
+    Number.isFinite(r.outdoorTemp) &&
+    typeof r.outdoorHumidity === 'number' &&
+    Number.isFinite(r.outdoorHumidity)
+  );
+}
+
+function isValidWorkLogEntry(item: unknown): item is WorkLogEntry {
+  if (!item || typeof item !== 'object') return false;
+  const r = item as Record<string, unknown>;
+  return typeof r.id === 'number' && typeof r.date === 'string' && typeof r.content === 'string';
+}
+
+function readStoredArray<T>(key: string, validator: (item: unknown) => item is T): T[] {
   try {
     const raw = window.localStorage.getItem(key);
     if (!raw) return [];
     const parsed = JSON.parse(raw);
-    return Array.isArray(parsed) ? (parsed as T[]) : [];
+    if (!Array.isArray(parsed)) return [];
+    return parsed.filter(validator);
   } catch {
     return [];
   }
@@ -52,13 +76,12 @@ export function App() {
   const [activeTab, setActiveTab] = useState<ActiveTab>('overview');
   const [selectedSpeciesId, setSelectedSpeciesId] = useState<string>(SPECIES_DATABASE[0].id);
   const [customMicroclimate, setCustomMicroclimate] = useState<MicroclimateEntry[]>(() =>
-    readStoredArray<MicroclimateEntry>(STORAGE_KEY_MC)
+    readStoredArray(STORAGE_KEY_MC, isValidMicroclimateEntry)
   );
   const [customWorkLogs, setCustomWorkLogs] = useState<WorkLogEntry[]>(() =>
-    readStoredArray<WorkLogEntry>(STORAGE_KEY_WL)
+    readStoredArray(STORAGE_KEY_WL, isValidWorkLogEntry)
   );
 
-  // Sync URL hash for direct sharing / QR code deep links (#species/dang-sam, #greenhouse, #qr)
   useEffect(() => {
     const applyHash = () => {
       const h = window.location.hash.replace(/^#/, '');
@@ -98,8 +121,11 @@ export function App() {
 
   const handleAddMicroclimate = (entry: Omit<MicroclimateEntry, 'id'>) => {
     setCustomMicroclimate((prev) => {
-      const nextId = BASE_DATA.microclimate.length + prev.length + 1;
-      const updated = [...prev, { ...entry, id: nextId, isCustom: true }];
+      const maxId = Math.max(
+        BASE_DATA.microclimate.length,
+        ...prev.map((p) => p.id)
+      );
+      const updated = [...prev, { ...entry, id: maxId + 1, isCustom: true }];
       try {
         window.localStorage.setItem(STORAGE_KEY_MC, JSON.stringify(updated));
       } catch {
@@ -109,14 +135,41 @@ export function App() {
     });
   };
 
+  const handleDeleteMicroclimate = (id: number) => {
+    setCustomMicroclimate((prev) => {
+      const updated = prev.filter((item) => item.id !== id);
+      try {
+        window.localStorage.setItem(STORAGE_KEY_MC, JSON.stringify(updated));
+      } catch {
+        // ignore
+      }
+      return updated;
+    });
+  };
+
   const handleAddWorkLog = (entry: Omit<WorkLogEntry, 'id'>) => {
     setCustomWorkLogs((prev) => {
-      const nextId = BASE_DATA.workLogs.length + prev.length + 1;
-      const updated = [...prev, { ...entry, id: nextId, isCustom: true }];
+      const maxId = Math.max(
+        BASE_DATA.workLogs.length,
+        ...prev.map((p) => p.id)
+      );
+      const updated = [...prev, { ...entry, id: maxId + 1, isCustom: true }];
       try {
         window.localStorage.setItem(STORAGE_KEY_WL, JSON.stringify(updated));
       } catch {
         // ignore storage quota errors
+      }
+      return updated;
+    });
+  };
+
+  const handleDeleteWorkLog = (id: number) => {
+    setCustomWorkLogs((prev) => {
+      const updated = prev.filter((item) => item.id !== id);
+      try {
+        window.localStorage.setItem(STORAGE_KEY_WL, JSON.stringify(updated));
+      } catch {
+        // ignore
       }
       return updated;
     });
@@ -143,15 +196,16 @@ export function App() {
   );
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#F8F9F6] text-[#173428]">
+    <div className="flex min-h-screen flex-col bg-paper text-ink">
       <Header activeTab={activeTab} onSelectTab={handleSelectTab} />
 
-      <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-6 sm:px-6 sm:py-8">
+      <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8 sm:px-6 sm:py-10">
         {activeTab === 'overview' && (
           <OverviewSection
             microclimate={mergedGreenhouse.microclimate}
             dangSamSurvival={mergedGreenhouse.dangSam.survival}
             thatDiepSurvival={mergedGreenhouse.thatDiep.survival}
+            workLogCount={mergedGreenhouse.workLogs.length}
             onOpenSpecies={handleOpenSpecies}
             onOpenGreenhouse={() => handleSelectTab('greenhouse')}
           />
@@ -171,7 +225,9 @@ export function App() {
           <GreenhouseLogbookSection
             data={mergedGreenhouse}
             onAddMicroclimate={handleAddMicroclimate}
+            onDeleteMicroclimate={handleDeleteMicroclimate}
             onAddWorkLog={handleAddWorkLog}
+            onDeleteWorkLog={handleDeleteWorkLog}
             onResetCustomData={handleResetCustomData}
             hasCustomEntries={customMicroclimate.length > 0 || customWorkLogs.length > 0}
           />
@@ -180,13 +236,13 @@ export function App() {
         {activeTab === 'qr' && <QrPlaquesSection onOpenSpecies={handleOpenSpecies} />}
       </main>
 
-      <footer className="no-print mt-12 border-t border-[#DDE4DC] bg-white">
-        <div className="mx-auto flex max-w-7xl flex-col gap-2 px-4 py-5 text-xs text-[#4A5D54] sm:flex-row sm:items-center sm:justify-between sm:px-6">
+      <footer className="no-print mt-14 border-t border-hairline bg-surface">
+        <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-6 text-xs text-muted sm:flex-row sm:items-center sm:justify-between sm:px-6">
           <div>
-            <div className="font-semibold text-[#173428]">{PROJECT_METADATA.instituteName}</div>
+            <div className="font-semibold text-ink">{PROJECT_METADATA.instituteName}</div>
             <div>{PROJECT_METADATA.location}</div>
           </div>
-          <div className="font-mono-sci text-[11px] text-[#5B6D64]">
+          <div className="font-mono-sci text-[11px] text-muted">
             Nhiệm vụ KH&amp;CN cấp tỉnh Cao Bằng • Nội dung 4 &amp; Nội dung 5
           </div>
         </div>

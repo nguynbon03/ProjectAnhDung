@@ -10,6 +10,7 @@ import {
   Search,
   Sprout,
   Thermometer,
+  Trash2,
 } from 'lucide-react';
 import {
   Bar,
@@ -18,6 +19,7 @@ import {
   Legend,
   Line,
   LineChart,
+  ReferenceArea,
   ResponsiveContainer,
   Tooltip,
   XAxis,
@@ -29,7 +31,9 @@ import {
   computeMicroclimateSummary,
   computeMonthlyGrowthAverages,
   computeMonthlySurvivalSeries,
+  formatTempDelta,
   isValidViDate,
+  normalizeViDate,
   type MicroclimateEntry,
   type PlantGrowthRow,
   type SurvivalPlot,
@@ -58,7 +62,9 @@ interface GreenhouseDataBundle {
 interface GreenhouseLogbookSectionProps {
   data: GreenhouseDataBundle;
   onAddMicroclimate: (entry: Omit<MicroclimateEntry, 'id'>) => void;
+  onDeleteMicroclimate: (id: number) => void;
   onAddWorkLog: (entry: Omit<WorkLogEntry, 'id'>) => void;
+  onDeleteWorkLog: (id: number) => void;
   onResetCustomData: () => void;
   hasCustomEntries: boolean;
 }
@@ -80,7 +86,9 @@ function triggerDownloadCsv(filename: string, csvText: string) {
 export function GreenhouseLogbookSection({
   data,
   onAddMicroclimate,
+  onDeleteMicroclimate,
   onAddWorkLog,
+  onDeleteWorkLog,
   onResetCustomData,
   hasCustomEntries,
 }: GreenhouseLogbookSectionProps) {
@@ -177,7 +185,7 @@ export function GreenhouseLogbookSection({
       return;
     }
     onAddMicroclimate({
-      date: mcDate.trim(),
+      date: normalizeViDate(mcDate),
       timeWindow: '13–14 giờ',
       indoorTemp: inT,
       indoorHumidity: inH,
@@ -203,7 +211,7 @@ export function GreenhouseLogbookSection({
       return;
     }
     onAddWorkLog({
-      date: wlDate.trim(),
+      date: normalizeViDate(wlDate),
       content: wlContent.trim(),
       isCustom: true,
     });
@@ -270,22 +278,22 @@ export function GreenhouseLogbookSection({
   };
 
   return (
-    <div className="space-y-6">
-      {/* Header Banner */}
-      <div className="rounded-lg border border-[#DDE4DC] bg-white p-5 sm:p-6">
-        <div className="flex flex-wrap items-start justify-between gap-4">
+    <div className="space-y-8">
+      {/* Open Editorial Header + Underline Sub-Tabs */}
+      <div className="border-b border-hairline">
+        <div className="flex flex-wrap items-start justify-between gap-4 pb-5">
           <div className="space-y-1">
-            <div className="text-xs font-semibold text-[#1F6E43]">
+            <div className="text-xs font-semibold text-emerald">
               Mục 2 • Nội dung 5 — Số hóa sổ nhật ký thực địa
             </div>
-            <h2 className="font-serif-sci text-xl font-semibold text-[#173428] sm:text-2xl">
+            <h2 className="font-serif-sci text-2xl font-semibold text-ink">
               Sổ Nhật ký Ứng dụng Công nghệ số Quản lý Nhà màng (300 m²)
             </h2>
-            <p className="text-sm text-[#4A5D54]">
+            <p className="max-w-[74ch] text-sm text-muted">
               Theo dõi tập trung tiểu khí hậu (Trong vs. Ngoài nhà màng), tỷ lệ sống và sinh trưởng cây{' '}
-              <strong className="text-[#173428]">Đẳng sâm (150 m²)</strong> &amp;{' '}
-              <strong className="text-[#173428]">Thất diệp nhất chi hoa (150 m²)</strong> giai đoạn{' '}
-              <span className="font-mono-sci">04/2026 – 10/2026</span> • Lịch tưới tự động:{' '}
+              <strong className="text-ink">Đẳng sâm (150 m²)</strong> &amp;{' '}
+              <strong className="text-ink">Thất diệp nhất chi hoa (150 m²)</strong> giai đoạn{' '}
+              <span className="font-mono-sci">04/2026–10/2026</span> • Tưới tự động:{' '}
               <span className="font-mono-sci">06:15 &amp; 16:30</span> hằng ngày.
             </p>
           </div>
@@ -294,22 +302,21 @@ export function GreenhouseLogbookSection({
             <button
               type="button"
               onClick={onResetCustomData}
-              className="inline-flex items-center gap-1.5 rounded-md border border-[#C25934]/40 bg-[#FDF3EF] px-3 py-1.5 text-xs font-semibold text-[#9A3F1E] hover:bg-[#FBE4DB]"
+              className="inline-flex items-center gap-1.5 rounded border border-terracotta/40 bg-terracotta-tint px-3 py-1.5 text-xs font-semibold text-terracotta hover:bg-terracotta/15"
             >
-              <RotateCcw className="h-3.5 w-3.5" />
+              <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Khôi phục dữ liệu gốc Word</span>
             </button>
           )}
         </div>
 
-        {/* Sub-navigation Tabs */}
-        <div className="mt-5 flex flex-wrap gap-2 border-t border-[#E6ECE5] pt-4">
+        <div role="tablist" aria-label="Phân mục nhật ký nhà màng" className="flex flex-wrap gap-1">
           {(
             [
               { id: 'microclimate', label: '3.1–3.2. Tiểu khí hậu (Trong & Ngoài)', icon: Thermometer },
               { id: 'dang-sam', label: '3.3. Đẳng sâm (150 m²)', icon: Sprout },
               { id: 'that-diep', label: '3.4. Thất diệp nhất chi hoa (150 m²)', icon: Activity },
-              { id: 'worklog', label: `II. Nhật ký công việc (${data.workLogs.length} mốc)`, icon: CalendarDays },
+              { id: 'worklog', label: `II. Nhật ký công việc (${data.workLogs.length})`, icon: CalendarDays },
             ] as const
           ).map((t) => {
             const Icon = t.icon;
@@ -318,14 +325,16 @@ export function GreenhouseLogbookSection({
               <button
                 key={t.id}
                 type="button"
+                role="tab"
+                aria-selected={active}
                 onClick={() => setSubTab(t.id)}
-                className={`inline-flex items-center gap-2 rounded-md px-3.5 py-2 text-xs font-semibold transition-colors sm:text-sm ${
+                className={`inline-flex items-center gap-2 whitespace-nowrap border-b-2 px-4 py-2.5 text-xs font-semibold transition-colors sm:text-sm ${
                   active
-                    ? 'bg-[#1F6E43] text-white'
-                    : 'border border-[#DDE4DC] bg-[#F8F9F6] text-[#314A3E] hover:bg-[#EDF5F0]'
+                    ? 'border-emerald text-emerald'
+                    : 'border-transparent text-muted hover:text-ink'
                 }`}
               >
-                <Icon className="h-4 w-4" />
+                <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
                 <span>{t.label}</span>
               </button>
             );
@@ -335,90 +344,93 @@ export function GreenhouseLogbookSection({
 
       {/* TAB 1: MICROCLIMATE */}
       {subTab === 'microclimate' && (
-        <div className="space-y-6">
-          {/* KPI Summary Strip */}
-          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            <div className="rounded-lg border border-[#DDE4DC] bg-white p-4">
-              <div className="flex items-center gap-1.5 text-xs text-[#4A5D54]">
-                <Thermometer className="h-4 w-4 text-[#1F6E43]" />
+        <div className="space-y-8">
+          {/* Unified Hairline KPI Strip */}
+          <div className="grid grid-cols-2 divide-y divide-hairline border-y border-hairline bg-surface lg:grid-cols-4 lg:divide-x lg:divide-y-0">
+            <div className="p-4 sm:p-5">
+              <div className="flex items-center gap-1.5 text-xs text-muted">
+                <Thermometer className="h-4 w-4 text-emerald" aria-hidden="true" />
                 <span>Nhiệt độ TB Trong / Ngoài</span>
               </div>
-              <div className="font-mono-sci mt-1.5 text-xl font-bold text-[#173428]">
+              <div className="font-mono-sci mt-1.5 text-xl font-bold text-ink">
                 {mcSummary.avgIndoorTemp}°C{' '}
-                <span className="text-sm font-normal text-[#C25934]">/ {mcSummary.avgOutdoorTemp}°C</span>
+                <span className="text-sm font-normal text-terracotta">/ {mcSummary.avgOutdoorTemp}°C</span>
               </div>
-              <div className="mt-1 text-xs text-[#1F6E43]">
-                Nhà màng mát hơn TB {mcSummary.avgTempDiff}°C lúc 13–14h
+              <div className="mt-1 text-xs text-emerald">
+                Chênh lệch TB {formatTempDelta(mcSummary.avgOutdoorTemp, mcSummary.avgIndoorTemp)} lúc 13–14h
               </div>
             </div>
 
-            <div className="rounded-lg border border-[#DDE4DC] bg-white p-4">
-              <div className="flex items-center gap-1.5 text-xs text-[#4A5D54]">
-                <Droplets className="h-4 w-4 text-[#2563EB]" />
+            <div className="p-4 sm:p-5">
+              <div className="flex items-center gap-1.5 text-xs text-muted">
+                <Droplets className="h-4 w-4 text-humidity" aria-hidden="true" />
                 <span>Độ ẩm TB Trong / Ngoài</span>
               </div>
-              <div className="font-mono-sci mt-1.5 text-xl font-bold text-[#173428]">
+              <div className="font-mono-sci mt-1.5 text-xl font-bold text-ink">
                 {mcSummary.avgIndoorHumidity}%{' '}
-                <span className="text-sm font-normal text-[#4A5D54]">/ {mcSummary.avgOutdoorHumidity}%</span>
+                <span className="text-sm font-normal text-muted">/ {mcSummary.avgOutdoorHumidity}%</span>
               </div>
-              <div className="mt-1 text-xs text-[#4A5D54]">Duy trì ẩm độ tối ưu cho cây ưa bóng</div>
+              <div className="mt-1 text-xs text-muted">Duy trì ẩm độ tối ưu cho cây ưa bóng</div>
             </div>
 
-            <div className="rounded-lg border border-[#DDE4DC] bg-white p-4">
-              <div className="text-xs text-[#4A5D54]">Biên độ nhiệt trong nhà màng</div>
-              <div className="font-mono-sci mt-1.5 text-xl font-bold text-[#173428]">
+            <div className="p-4 sm:p-5">
+              <div className="text-xs text-muted">Biên độ nhiệt trong nhà màng</div>
+              <div className="font-mono-sci mt-1.5 text-xl font-bold text-ink">
                 {mcSummary.minIndoorTemp}°C – {mcSummary.maxIndoorTemp}°C
               </div>
-              <div className="mt-1 text-xs text-[#4A5D54]">
+              <div className="mt-1 text-xs text-muted">
                 Đỉnh nóng: {mcSummary.maxIndoorTempDate} ({mcSummary.maxIndoorTemp.toFixed(1)}°C)
               </div>
             </div>
 
-            <div className="rounded-lg border border-[#DDE4DC] bg-white p-4">
-              <div className="flex items-center gap-1.5 text-xs text-[#4A5D54]">
-                <CheckCircle2 className="h-4 w-4 text-[#1F6E43]" />
+            <div className="p-4 sm:p-5">
+              <div className="flex items-center gap-1.5 text-xs text-muted">
+                <CheckCircle2 className="h-4 w-4 text-emerald" aria-hidden="true" />
                 <span>Số đợt điều chỉnh tiểu khí hậu</span>
               </div>
-              <div className="font-mono-sci mt-1.5 text-xl font-bold text-[#173428]">
+              <div className="font-mono-sci mt-1.5 text-xl font-bold text-ink">
                 {mcSummary.adjustedCount} / {mcSummary.count} lần
               </div>
-              <div className="mt-1 text-xs text-[#4A5D54]">Thông gió mái/vách, lưới che &amp; tưới</div>
+              <div className="mt-1 text-xs text-muted">Thông gió mái/vách, lưới che &amp; tưới</div>
             </div>
           </div>
 
           {/* Dual Charts */}
-          <div className="grid gap-5 lg:grid-cols-2">
-            <div className="rounded-lg border border-[#DDE4DC] bg-white p-5">
-              <h3 className="text-sm font-bold text-[#173428]">
+          <div className="grid gap-6 lg:grid-cols-2">
+            <div className="rounded border border-hairline bg-surface p-5">
+              <h3 className="text-sm font-bold text-ink">
                 Biến thiên Nhiệt độ không khí (°C) — Trong vs. Ngoài nhà màng
               </h3>
-              <p className="text-xs text-[#4A5D54]">Khung giờ đo cố định 13–14 giờ, 3 lần/tháng</p>
+              <p className="text-xs text-muted">
+                Khung giờ đo 13–14 giờ, 3 lần/tháng • Vùng xanh: ngưỡng tối ưu 20–28°C
+              </p>
               <div className="mt-4 h-64">
                 <ResponsiveContainer width="100%" height="100%">
                   <LineChart data={data.microclimate} margin={{ top: 8, right: 12, left: -16, bottom: 0 }}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="#E5EAE4" />
+                    <CartesianGrid strokeDasharray="3 3" stroke="#E3E1D8" />
+                    <ReferenceArea y1={20} y2={28} fill="#1B5E3A" fillOpacity={0.07} />
                     <XAxis
                       dataKey="date"
-                      tick={{ fontSize: 10, fill: '#4A5D54' }}
+                      tick={{ fontSize: 10, fill: '#53665D' }}
                       tickFormatter={(v: string) => v.replace('/2026', '')}
                       interval={2}
                     />
-                    <YAxis domain={[18, 42]} tick={{ fontSize: 11, fill: '#4A5D54' }} unit="°C" />
+                    <YAxis domain={[18, 42]} tick={{ fontSize: 11, fill: '#53665D' }} unit="°C" />
                     <Tooltip formatter={(val: number, name: string) => [`${val} °C`, name]} />
                     <Legend wrapperStyle={{ fontSize: '12px' }} />
                     <Line
                       type="monotone"
                       dataKey="indoorTemp"
                       name="Trong nhà màng"
-                      stroke="#1F6E43"
-                      strokeWidth={2.5}
+                      stroke="#1B5E3A"
+                      strokeWidth={2.4}
                       dot={{ r: 3 }}
                     />
                     <Line
                       type="monotone"
                       dataKey="outdoorTemp"
                       name="Ngoài nhà màng"
-                      stroke="#C25934"
+                      stroke="#B8502D"
                       strokeWidth={2}
                       strokeDasharray="5 3"
                       dot={{ r: 2.5 }}
@@ -428,30 +440,33 @@ export function GreenhouseLogbookSection({
               </div>
             </div>
 
-            <div className="rounded-lg border border-[#DDE4DC] bg-white p-5">
-              <h3 className="text-sm font-bold text-[#173428]">
+            <div className="rounded border border-hairline bg-surface p-5">
+              <h3 className="text-sm font-bold text-ink">
                 Biến thiên Độ ẩm không khí (%) — Trong vs. Ngoài nhà màng
               </h3>
-              <p className="text-xs text-[#4A5D54]">So sánh hiệu quả giữ ẩm của kết cấu nhà màng</p>
+              <p className="text-xs text-muted">
+                Vùng xanh: ẩm độ lý tưởng 70–85% trong nhà màng bảo tồn
+              </p>
               <div className="mt-4 h-64">
                 <ResponsiveContainer width="100%" height="100%">
                   <LineChart data={data.microclimate} margin={{ top: 8, right: 12, left: -16, bottom: 0 }}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="#E5EAE4" />
+                    <CartesianGrid strokeDasharray="3 3" stroke="#E3E1D8" />
+                    <ReferenceArea y1={70} y2={85} fill="#1E5AA8" fillOpacity={0.06} />
                     <XAxis
                       dataKey="date"
-                      tick={{ fontSize: 10, fill: '#4A5D54' }}
+                      tick={{ fontSize: 10, fill: '#53665D' }}
                       tickFormatter={(v: string) => v.replace('/2026', '')}
                       interval={2}
                     />
-                    <YAxis domain={[30, 95]} tick={{ fontSize: 11, fill: '#4A5D54' }} unit="%" />
+                    <YAxis domain={[30, 95]} tick={{ fontSize: 11, fill: '#53665D' }} unit="%" />
                     <Tooltip formatter={(val: number, name: string) => [`${val} %`, name]} />
                     <Legend wrapperStyle={{ fontSize: '12px' }} />
                     <Line
                       type="monotone"
                       dataKey="indoorHumidity"
                       name="Độ ẩm trong nhà màng"
-                      stroke="#2563EB"
-                      strokeWidth={2.5}
+                      stroke="#1E5AA8"
+                      strokeWidth={2.4}
                       dot={{ r: 3 }}
                     />
                     <Line
@@ -470,33 +485,37 @@ export function GreenhouseLogbookSection({
           </div>
 
           {/* Digital Log Table & Add Entry */}
-          <div className="rounded-lg border border-[#DDE4DC] bg-white p-5">
+          <div className="rounded border border-hairline bg-surface p-5">
             <div className="flex flex-wrap items-center justify-between gap-3 pb-4">
               <div>
-                <h3 className="text-sm font-bold text-[#173428]">
+                <h3 className="text-sm font-bold text-ink">
                   Bảng 3.1 &amp; 3.2 — Nhật ký số hóa nhiệt độ, độ ẩm &amp; biện pháp điều chỉnh
                 </h3>
-                <p className="text-xs text-[#4A5D54]">
+                <p className="text-xs text-muted">
                   Hiển thị {filteredMicroclimate.length}/{data.microclimate.length} kỳ theo dõi
                 </p>
               </div>
 
               <div className="flex flex-wrap items-center gap-2">
                 <div className="relative">
-                  <Search className="pointer-events-none absolute top-1/2 left-2.5 h-3.5 w-3.5 -translate-y-1/2 text-[#4A5D54]" />
+                  <Search
+                    aria-hidden="true"
+                    className="pointer-events-none absolute top-1/2 left-2.5 h-3.5 w-3.5 -translate-y-1/2 text-muted"
+                  />
                   <input
                     type="search"
+                    aria-label="Lọc nhật ký tiểu khí hậu"
                     value={mcSearch}
                     onChange={(e) => setMcSearch(e.target.value)}
                     placeholder="Lọc ngày, biện pháp..."
-                    className="rounded-md border border-[#CFD8CE] bg-[#F8F9F6] py-1.5 pr-3 pl-8 text-xs focus:border-[#1F6E43] focus:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1F6E43]/40"
+                    className="rounded border border-hairline-strong bg-paper py-1.5 pr-3 pl-8 text-xs focus:border-emerald focus:bg-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald/35"
                   />
                 </div>
                 <select
                   aria-label="Lọc theo trạng thái điều chỉnh"
                   value={mcFilterAdjusted}
                   onChange={(e) => setMcFilterAdjusted(e.target.value as 'ALL' | 'YES' | 'NO')}
-                  className="rounded-md border border-[#CFD8CE] bg-white px-2.5 py-1.5 text-xs text-[#173428]"
+                  className="rounded border border-hairline-strong bg-surface px-2.5 py-1.5 text-xs text-ink"
                 >
                   <option value="ALL">Tất cả trạng thái</option>
                   <option value="YES">Có điều chỉnh</option>
@@ -505,17 +524,17 @@ export function GreenhouseLogbookSection({
                 <button
                   type="button"
                   onClick={() => setShowMcForm((v) => !v)}
-                  className="inline-flex items-center gap-1 rounded-md bg-[#1F6E43] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#175534]"
+                  className="inline-flex items-center gap-1 rounded bg-emerald px-3 py-1.5 text-xs font-semibold text-white hover:bg-emerald-hover"
                 >
-                  <Plus className="h-3.5 w-3.5" />
+                  <Plus className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>Ghi nhật ký mới</span>
                 </button>
                 <button
                   type="button"
                   onClick={exportMicroclimateCsv}
-                  className="inline-flex items-center gap-1 rounded-md border border-[#DDE4DC] bg-white px-3 py-1.5 text-xs font-semibold text-[#173428] hover:bg-[#EDF5F0]"
+                  className="inline-flex items-center gap-1 rounded border border-hairline-strong bg-surface px-3 py-1.5 text-xs font-semibold text-ink hover:bg-paper-subtle"
                 >
-                  <Download className="h-3.5 w-3.5 text-[#1F6E43]" />
+                  <Download className="h-3.5 w-3.5 text-emerald" aria-hidden="true" />
                   <span>Xuất CSV</span>
                 </button>
               </div>
@@ -524,85 +543,88 @@ export function GreenhouseLogbookSection({
             {showMcForm && (
               <form
                 onSubmit={handleSubmitMicroclimate}
-                className="mb-5 rounded-md border border-[#1F6E43]/30 bg-[#F8F9F6] p-4"
+                className="mb-5 rounded border border-emerald/30 bg-paper p-4"
               >
-                <div className="mb-3 text-xs font-bold text-[#1F6E43]">
+                <div className="mb-3 text-xs font-bold text-emerald">
                   Nhập kỳ theo dõi tiểu khí hậu mới (Lưu tự động trên trình duyệt)
                 </div>
                 {mcError && (
-                  <div className="mb-3 rounded bg-[#FDF3EF] px-3 py-2 text-xs font-medium text-[#9A3F1E]">
+                  <div
+                    role="alert"
+                    className="mb-3 rounded bg-terracotta-tint px-3 py-2 text-xs font-medium text-terracotta"
+                  >
                     {mcError}
                   </div>
                 )}
                 <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
                   <label className="text-xs">
-                    <span className="font-semibold text-[#314A3E]">Ngày đo (dd/mm/yyyy)</span>
+                    <span className="font-semibold text-ink-body">Ngày đo (dd/mm/yyyy)</span>
                     <input
                       type="text"
                       value={mcDate}
                       onChange={(e) => setMcDate(e.target.value)}
                       placeholder="05/11/2026"
-                      className="font-mono-sci mt-1 w-full rounded border border-[#CFD8CE] bg-white px-2.5 py-1.5 text-xs"
+                      className="font-mono-sci mt-1 w-full rounded border border-hairline-strong bg-surface px-2.5 py-1.5 text-xs"
                     />
                   </label>
                   <label className="text-xs">
-                    <span className="font-semibold text-[#314A3E]">Nhiệt độ trong (°C)</span>
+                    <span className="font-semibold text-ink-body">Nhiệt độ trong (°C)</span>
                     <input
                       type="number"
                       step="0.1"
                       value={mcInTemp}
                       onChange={(e) => setMcInTemp(e.target.value)}
-                      className="font-mono-sci mt-1 w-full rounded border border-[#CFD8CE] bg-white px-2.5 py-1.5 text-xs"
+                      className="font-mono-sci mt-1 w-full rounded border border-hairline-strong bg-surface px-2.5 py-1.5 text-xs"
                     />
                   </label>
                   <label className="text-xs">
-                    <span className="font-semibold text-[#314A3E]">Độ ẩm trong (%)</span>
+                    <span className="font-semibold text-ink-body">Độ ẩm trong (%)</span>
                     <input
                       type="number"
                       step="0.1"
                       value={mcInHum}
                       onChange={(e) => setMcInHum(e.target.value)}
-                      className="font-mono-sci mt-1 w-full rounded border border-[#CFD8CE] bg-white px-2.5 py-1.5 text-xs"
+                      className="font-mono-sci mt-1 w-full rounded border border-hairline-strong bg-surface px-2.5 py-1.5 text-xs"
                     />
                   </label>
                   <label className="text-xs">
-                    <span className="font-semibold text-[#314A3E]">Nhiệt độ ngoài (°C)</span>
+                    <span className="font-semibold text-ink-body">Nhiệt độ ngoài (°C)</span>
                     <input
                       type="number"
                       step="0.1"
                       value={mcOutTemp}
                       onChange={(e) => setMcOutTemp(e.target.value)}
-                      className="font-mono-sci mt-1 w-full rounded border border-[#CFD8CE] bg-white px-2.5 py-1.5 text-xs"
+                      className="font-mono-sci mt-1 w-full rounded border border-hairline-strong bg-surface px-2.5 py-1.5 text-xs"
                     />
                   </label>
                   <label className="text-xs">
-                    <span className="font-semibold text-[#314A3E]">Độ ẩm ngoài (%)</span>
+                    <span className="font-semibold text-ink-body">Độ ẩm ngoài (%)</span>
                     <input
                       type="number"
                       step="0.1"
                       value={mcOutHum}
                       onChange={(e) => setMcOutHum(e.target.value)}
-                      className="font-mono-sci mt-1 w-full rounded border border-[#CFD8CE] bg-white px-2.5 py-1.5 text-xs"
+                      className="font-mono-sci mt-1 w-full rounded border border-hairline-strong bg-surface px-2.5 py-1.5 text-xs"
                     />
                   </label>
                 </div>
                 <div className="mt-3 grid gap-3 sm:grid-cols-12">
                   <label className="text-xs sm:col-span-5">
-                    <span className="font-semibold text-[#314A3E]">Biện pháp điều chỉnh</span>
+                    <span className="font-semibold text-ink-body">Biện pháp điều chỉnh</span>
                     <input
                       type="text"
                       value={mcAction}
                       onChange={(e) => setMcAction(e.target.value)}
-                      className="mt-1 w-full rounded border border-[#CFD8CE] bg-white px-2.5 py-1.5 text-xs"
+                      className="mt-1 w-full rounded border border-hairline-strong bg-surface px-2.5 py-1.5 text-xs"
                     />
                   </label>
                   <label className="text-xs sm:col-span-4">
-                    <span className="font-semibold text-[#314A3E]">Ghi chú hiện trường</span>
+                    <span className="font-semibold text-ink-body">Ghi chú hiện trường</span>
                     <input
                       type="text"
                       value={mcNote}
                       onChange={(e) => setMcNote(e.target.value)}
-                      className="mt-1 w-full rounded border border-[#CFD8CE] bg-white px-2.5 py-1.5 text-xs"
+                      className="mt-1 w-full rounded border border-hairline-strong bg-surface px-2.5 py-1.5 text-xs"
                     />
                   </label>
                   <label className="flex items-end gap-2 pb-1.5 text-xs sm:col-span-3">
@@ -610,22 +632,22 @@ export function GreenhouseLogbookSection({
                       type="checkbox"
                       checked={mcAdjusted}
                       onChange={(e) => setMcAdjusted(e.target.checked)}
-                      className="h-4 w-4 accent-[#1F6E43]"
+                      className="h-4 w-4 accent-emerald"
                     />
-                    <span className="font-semibold text-[#173428]">Có điều chỉnh vận hành</span>
+                    <span className="font-semibold text-ink">Có điều chỉnh vận hành</span>
                   </label>
                 </div>
                 <div className="mt-3 flex justify-end gap-2">
                   <button
                     type="button"
                     onClick={() => setShowMcForm(false)}
-                    className="rounded border border-[#CFD8CE] bg-white px-3 py-1.5 text-xs font-medium text-[#4A5D54]"
+                    className="rounded border border-hairline-strong bg-surface px-3 py-1.5 text-xs font-medium text-muted"
                   >
                     Hủy
                   </button>
                   <button
                     type="submit"
-                    className="rounded bg-[#1F6E43] px-4 py-1.5 text-xs font-semibold text-white hover:bg-[#175534]"
+                    className="rounded bg-emerald px-4 py-1.5 text-xs font-semibold text-white hover:bg-emerald-hover"
                   >
                     Lưu vào sổ nhật ký
                   </button>
@@ -634,69 +656,80 @@ export function GreenhouseLogbookSection({
             )}
 
             <div className="overflow-x-auto">
-              <table className="w-full min-w-[820px] border-collapse text-left text-xs">
+              <table className="w-full min-w-[840px] border-collapse text-left text-xs">
                 <thead>
-                  <tr className="border-y border-[#DDE4DC] bg-[#F8F9F6] text-[#314A3E]">
+                  <tr className="border-y border-hairline bg-paper text-muted">
                     <th className="px-2.5 py-2.5 font-semibold">TT</th>
                     <th className="px-2.5 py-2.5 font-semibold">Ngày đo</th>
-                    <th className="px-2.5 py-2.5 font-semibold text-right">Trong (°C)</th>
-                    <th className="px-2.5 py-2.5 font-semibold text-right">Ngoài (°C)</th>
-                    <th className="px-2.5 py-2.5 font-semibold text-right">Chênh lệch</th>
-                    <th className="px-2.5 py-2.5 font-semibold text-right">Ẩm trong (%)</th>
-                    <th className="px-2.5 py-2.5 font-semibold text-right">Ẩm ngoài (%)</th>
+                    <th className="px-2.5 py-2.5 text-right font-semibold">Trong (°C)</th>
+                    <th className="px-2.5 py-2.5 text-right font-semibold">Ngoài (°C)</th>
+                    <th className="px-2.5 py-2.5 text-right font-semibold">Chênh lệch</th>
+                    <th className="px-2.5 py-2.5 text-right font-semibold">Ẩm trong (%)</th>
+                    <th className="px-2.5 py-2.5 text-right font-semibold">Ẩm ngoài (%)</th>
                     <th className="px-2.5 py-2.5 font-semibold">Điều chỉnh</th>
                     <th className="px-2.5 py-2.5 font-semibold">Biện pháp thực hiện</th>
                     <th className="px-2.5 py-2.5 font-semibold">Ghi chú</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#EBF0EA]">
-                  {filteredMicroclimate.map((row) => {
-                    const diff = Number((row.outdoorTemp - row.indoorTemp).toFixed(1));
-                    return (
-                      <tr
-                        key={row.id}
-                        className={row.isCustom ? 'bg-[#EDF5F0]/50' : 'hover:bg-[#F8F9F6]'}
-                      >
-                        <td className="font-mono-sci px-2.5 py-2 text-[#4A5D54]">{row.id}</td>
-                        <td className="font-mono-sci px-2.5 py-2 font-medium text-[#173428]">
-                          {row.date}
-                          {row.isCustom && (
-                            <span className="ml-1.5 rounded bg-[#1F6E43] px-1 py-0.5 text-[9px] text-white">
-                              Mới
-                            </span>
-                          )}
-                        </td>
-                        <td className="font-mono-sci px-2.5 py-2 text-right font-semibold text-[#1F6E43]">
-                          {row.indoorTemp.toFixed(1)}
-                        </td>
-                        <td className="font-mono-sci px-2.5 py-2 text-right text-[#C25934]">
-                          {row.outdoorTemp.toFixed(1)}
-                        </td>
-                        <td className="font-mono-sci px-2.5 py-2 text-right text-[#314A3E]">
-                          −{diff.toFixed(1)}°C
-                        </td>
-                        <td className="font-mono-sci px-2.5 py-2 text-right text-[#2563EB]">
-                          {row.indoorHumidity.toFixed(1)}
-                        </td>
-                        <td className="font-mono-sci px-2.5 py-2 text-right text-[#4A5D54]">
-                          {row.outdoorHumidity.toFixed(1)}
-                        </td>
-                        <td className="px-2.5 py-2">
-                          <span
-                            className={`inline-block rounded px-1.5 py-0.5 text-[11px] font-medium ${
-                              row.adjusted
-                                ? 'bg-[#EDF5F0] text-[#1F6E43]'
-                                : 'bg-[#F3F5F2] text-[#5B6D64]'
-                            }`}
-                          >
-                            {row.adjusted ? 'Có' : 'Không'}
+                <tbody className="divide-y divide-hairline">
+                  {filteredMicroclimate.map((row) => (
+                    <tr
+                      key={row.id}
+                      className={row.isCustom ? 'bg-emerald-tint/50' : 'hover:bg-paper/70'}
+                    >
+                      <td className="font-mono-sci px-2.5 py-2.5 text-muted">{row.id}</td>
+                      <td className="font-mono-sci px-2.5 py-2.5 font-medium text-ink">
+                        {row.date}
+                        {row.isCustom && (
+                          <span className="ml-1.5 rounded bg-emerald px-1 py-0.5 text-[9px] text-white">
+                            Mới
                           </span>
-                        </td>
-                        <td className="px-2.5 py-2 text-[#2C4036]">{row.adjustmentAction}</td>
-                        <td className="px-2.5 py-2 text-[#4A5D54]">{row.note}</td>
-                      </tr>
-                    );
-                  })}
+                        )}
+                      </td>
+                      <td className="font-mono-sci px-2.5 py-2.5 text-right font-semibold text-emerald">
+                        {row.indoorTemp.toFixed(1)}
+                      </td>
+                      <td className="font-mono-sci px-2.5 py-2.5 text-right text-terracotta">
+                        {row.outdoorTemp.toFixed(1)}
+                      </td>
+                      <td className="font-mono-sci px-2.5 py-2.5 text-right text-ink-body">
+                        {formatTempDelta(row.outdoorTemp, row.indoorTemp)}
+                      </td>
+                      <td className="font-mono-sci px-2.5 py-2.5 text-right text-humidity">
+                        {row.indoorHumidity.toFixed(1)}
+                      </td>
+                      <td className="font-mono-sci px-2.5 py-2.5 text-right text-muted">
+                        {row.outdoorHumidity.toFixed(1)}
+                      </td>
+                      <td className="px-2.5 py-2.5">
+                        <span
+                          className={`inline-block rounded px-1.5 py-0.5 text-[11px] font-medium ${
+                            row.adjusted
+                              ? 'bg-emerald-tint text-emerald'
+                              : 'bg-paper-subtle text-muted'
+                          }`}
+                        >
+                          {row.adjusted ? 'Có' : 'Không'}
+                        </span>
+                      </td>
+                      <td className="px-2.5 py-2.5 text-ink-body">{row.adjustmentAction}</td>
+                      <td className="px-2.5 py-2.5 text-muted">
+                        <div className="flex items-center justify-between gap-2">
+                          <span>{row.note}</span>
+                          {row.isCustom && (
+                            <button
+                              type="button"
+                              aria-label={`Xóa bản ghi ngày ${row.date}`}
+                              onClick={() => onDeleteMicroclimate(row.id)}
+                              className="rounded p-1 text-terracotta hover:bg-terracotta-tint"
+                            >
+                              <Trash2 className="h-3.5 w-3.5" />
+                            </button>
+                          )}
+                        </div>
+                      </td>
+                    </tr>
+                  ))}
                 </tbody>
               </table>
             </div>
@@ -707,37 +740,37 @@ export function GreenhouseLogbookSection({
       {/* TAB 2: DANG SAM GROWTH */}
       {subTab === 'dang-sam' && (
         <div className="space-y-6">
-          <div className="grid gap-5 lg:grid-cols-2">
-            <div className="rounded-lg border border-[#DDE4DC] bg-white p-5">
-              <h3 className="text-sm font-bold text-[#173428]">
+          <div className="grid gap-6 lg:grid-cols-2">
+            <div className="rounded border border-hairline bg-surface p-5">
+              <h3 className="text-sm font-bold text-ink">
                 Tỷ lệ sống cây Đẳng sâm theo 3 ô thí nghiệm (40 cây/ô)
               </h3>
-              <p className="text-xs text-[#4A5D54]">
+              <p className="text-xs text-muted">
                 Diện tích 150 m² • T10/2026: 102/120 cây sống (85,0%)
               </p>
               <div className="mt-4 h-60">
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart data={dsSurvivalSeries} margin={{ top: 8, right: 12, left: -16, bottom: 0 }}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="#E5EAE4" />
-                    <XAxis dataKey="month" tick={{ fontSize: 11, fill: '#4A5D54' }} />
-                    <YAxis domain={[0, 42]} tick={{ fontSize: 11, fill: '#4A5D54' }} />
+                    <CartesianGrid strokeDasharray="3 3" stroke="#E3E1D8" />
+                    <XAxis dataKey="month" tick={{ fontSize: 11, fill: '#53665D' }} />
+                    <YAxis domain={[0, 42]} tick={{ fontSize: 11, fill: '#53665D' }} />
                     <Tooltip />
                     <Legend wrapperStyle={{ fontSize: '12px' }} />
-                    <Bar dataKey="Ô 1" fill="#1F6E43" radius={[3, 3, 0, 0]} />
-                    <Bar dataKey="Ô 2" fill="#3B8D60" radius={[3, 3, 0, 0]} />
-                    <Bar dataKey="Ô 3" fill="#77B390" radius={[3, 3, 0, 0]} />
+                    <Bar dataKey="Ô 1" fill="#1B5E3A" radius={[2, 2, 0, 0]} />
+                    <Bar dataKey="Ô 2" fill="#3B8D60" radius={[2, 2, 0, 0]} />
+                    <Bar dataKey="Ô 3" fill="#77B390" radius={[2, 2, 0, 0]} />
                   </BarChart>
                 </ResponsiveContainer>
               </div>
             </div>
 
-            <div className="rounded-lg border border-[#DDE4DC] bg-white p-5">
+            <div className="rounded border border-hairline bg-surface p-5">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
-                  <h3 className="text-sm font-bold text-[#173428]">
+                  <h3 className="text-sm font-bold text-ink">
                     Diễn biến sinh trưởng TB — {dsMetricMeta[dsMetric].label}
                   </h3>
-                  <p className="text-xs text-[#4A5D54]">
+                  <p className="text-xs text-muted">
                     Tính trên các cây mẫu còn sống theo từng tháng (T4–T10/2026)
                   </p>
                 </div>
@@ -747,7 +780,7 @@ export function GreenhouseLogbookSection({
                   onChange={(e) =>
                     setDsMetric(e.target.value as 'stemLengthCm' | 'branchCount' | 'stemDiameterCm')
                   }
-                  className="rounded border border-[#CFD8CE] bg-[#F8F9F6] px-2.5 py-1 text-xs font-medium text-[#173428]"
+                  className="rounded border border-hairline-strong bg-paper px-2.5 py-1 text-xs font-medium text-ink"
                 >
                   <option value="stemLengthCm">Chiều dài thân (cm)</option>
                   <option value="branchCount">Số nhánh (nhánh)</option>
@@ -757,9 +790,9 @@ export function GreenhouseLogbookSection({
               <div className="mt-4 h-60">
                 <ResponsiveContainer width="100%" height="100%">
                   <LineChart data={dsGrowthAvg} margin={{ top: 8, right: 12, left: -12, bottom: 0 }}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="#E5EAE4" />
-                    <XAxis dataKey="month" tick={{ fontSize: 11, fill: '#4A5D54' }} />
-                    <YAxis tick={{ fontSize: 11, fill: '#4A5D54' }} />
+                    <CartesianGrid strokeDasharray="3 3" stroke="#E3E1D8" />
+                    <XAxis dataKey="month" tick={{ fontSize: 11, fill: '#53665D' }} />
+                    <YAxis tick={{ fontSize: 11, fill: '#53665D' }} />
                     <Tooltip
                       formatter={(val: number) => [`${val} ${dsMetricMeta[dsMetric].unit}`, 'Trung bình']}
                     />
@@ -767,8 +800,8 @@ export function GreenhouseLogbookSection({
                       type="monotone"
                       dataKey="avg"
                       name="Giá trị TB"
-                      stroke="#1F6E43"
-                      strokeWidth={2.5}
+                      stroke="#1B5E3A"
+                      strokeWidth={2.4}
                       dot={{ r: 3.5 }}
                     />
                   </LineChart>
@@ -777,15 +810,14 @@ export function GreenhouseLogbookSection({
             </div>
           </div>
 
-          {/* Raw 30-plant Matrix */}
-          <div className="rounded-lg border border-[#DDE4DC] bg-white p-5">
+          <div className="rounded border border-hairline bg-surface p-5">
             <div className="flex flex-wrap items-center justify-between gap-3 pb-4">
               <div>
-                <h3 className="text-sm font-bold text-[#173428]">
+                <h3 className="text-sm font-bold text-ink">
                   Số liệu đo đếm 30 cây mẫu Đẳng sâm — {dsMetricMeta[dsMetric].label}
                 </h3>
-                <p className="text-xs text-[#4A5D54]">
-                  Trích xuất nguyên bản từ Bảng 3.3 (Ô 1–3, mỗi ô 10 cây mẫu cố định; ô trống là cây lụi/chết)
+                <p className="text-xs text-muted">
+                  Trích xuất nguyên bản từ Bảng 3.3 (Ô 1–3, mỗi ô 10 cây mẫu cố định; “—” là cây lụi/chết)
                 </p>
               </div>
               <div className="flex flex-wrap items-center gap-2">
@@ -796,8 +828,8 @@ export function GreenhouseLogbookSection({
                     onClick={() => setDsPlotFilter(p)}
                     className={`rounded px-2.5 py-1 text-xs font-medium ${
                       dsPlotFilter === p
-                        ? 'bg-[#173428] text-white'
-                        : 'border border-[#DDE4DC] bg-white text-[#314A3E]'
+                        ? 'bg-ink text-white'
+                        : 'border border-hairline bg-surface text-ink-body hover:bg-paper-subtle'
                     }`}
                   >
                     {p === 'ALL' ? 'Cả 3 ô' : p}
@@ -806,9 +838,9 @@ export function GreenhouseLogbookSection({
                 <button
                   type="button"
                   onClick={() => exportGrowthCsv('dang-sam', dsMetric, data.dangSam[dsMetric])}
-                  className="inline-flex items-center gap-1 rounded border border-[#DDE4DC] bg-white px-3 py-1 text-xs font-semibold text-[#173428] hover:bg-[#EDF5F0]"
+                  className="inline-flex items-center gap-1 rounded border border-hairline-strong bg-surface px-3 py-1 text-xs font-semibold text-ink hover:bg-paper-subtle"
                 >
-                  <Download className="h-3.5 w-3.5 text-[#1F6E43]" />
+                  <Download className="h-3.5 w-3.5 text-emerald" aria-hidden="true" />
                   <span>Xuất CSV</span>
                 </button>
               </div>
@@ -817,7 +849,7 @@ export function GreenhouseLogbookSection({
             <div className="overflow-x-auto">
               <table className="w-full min-w-[640px] border-collapse text-xs">
                 <thead>
-                  <tr className="border-y border-[#DDE4DC] bg-[#F8F9F6] text-[#314A3E]">
+                  <tr className="border-y border-hairline bg-paper text-muted">
                     <th className="px-3 py-2 text-left font-semibold">Ô theo dõi</th>
                     <th className="px-3 py-2 text-center font-semibold">Cây số</th>
                     {MONTH_KEYS.map((m) => (
@@ -827,13 +859,13 @@ export function GreenhouseLogbookSection({
                     ))}
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#EBF0EA]">
+                <tbody className="divide-y divide-hairline">
                   {data.dangSam[dsMetric]
                     .filter((r) => dsPlotFilter === 'ALL' || r.plot === dsPlotFilter)
                     .map((row) => (
-                      <tr key={`${row.plot}-${row.plantNo}`} className="hover:bg-[#F8F9F6]">
-                        <td className="px-3 py-1.5 font-semibold text-[#173428]">{row.plot}</td>
-                        <td className="font-mono-sci px-3 py-1.5 text-center text-[#4A5D54]">
+                      <tr key={`${row.plot}-${row.plantNo}`} className="hover:bg-paper/70">
+                        <td className="px-3 py-2 font-semibold text-ink">{row.plot}</td>
+                        <td className="font-mono-sci px-3 py-2 text-center text-muted">
                           #{row.plantNo}
                         </td>
                         {MONTH_KEYS.map((m) => {
@@ -841,8 +873,8 @@ export function GreenhouseLogbookSection({
                           return (
                             <td
                               key={m}
-                              className={`font-mono-sci px-3 py-1.5 text-right ${
-                                v === null ? 'text-[#B4C0B9]' : 'text-[#173428]'
+                              className={`font-mono-sci px-3 py-2 text-right ${
+                                v === null ? 'text-hairline-strong' : 'text-ink'
                               }`}
                             >
                               {v === null ? '—' : v}
@@ -861,37 +893,37 @@ export function GreenhouseLogbookSection({
       {/* TAB 3: THAT DIEP GROWTH */}
       {subTab === 'that-diep' && (
         <div className="space-y-6">
-          <div className="grid gap-5 lg:grid-cols-2">
-            <div className="rounded-lg border border-[#DDE4DC] bg-white p-5">
-              <h3 className="text-sm font-bold text-[#173428]">
+          <div className="grid gap-6 lg:grid-cols-2">
+            <div className="rounded border border-hairline bg-surface p-5">
+              <h3 className="text-sm font-bold text-ink">
                 Tỷ lệ sống Thất diệp nhất chi hoa theo 3 ô (40 cây/ô)
               </h3>
-              <p className="text-xs text-[#4A5D54]">
+              <p className="text-xs text-muted">
                 Diện tích 150 m² • T10/2026: 105/120 cây sống (87,5%)
               </p>
               <div className="mt-4 h-60">
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart data={tdSurvivalSeries} margin={{ top: 8, right: 12, left: -16, bottom: 0 }}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="#E5EAE4" />
-                    <XAxis dataKey="month" tick={{ fontSize: 11, fill: '#4A5D54' }} />
-                    <YAxis domain={[0, 42]} tick={{ fontSize: 11, fill: '#4A5D54' }} />
+                    <CartesianGrid strokeDasharray="3 3" stroke="#E3E1D8" />
+                    <XAxis dataKey="month" tick={{ fontSize: 11, fill: '#53665D' }} />
+                    <YAxis domain={[0, 42]} tick={{ fontSize: 11, fill: '#53665D' }} />
                     <Tooltip />
                     <Legend wrapperStyle={{ fontSize: '12px' }} />
-                    <Bar dataKey="Ô 1" fill="#173428" radius={[3, 3, 0, 0]} />
-                    <Bar dataKey="Ô 2" fill="#1F6E43" radius={[3, 3, 0, 0]} />
-                    <Bar dataKey="Ô 3" fill="#529972" radius={[3, 3, 0, 0]} />
+                    <Bar dataKey="Ô 1" fill="#162B22" radius={[2, 2, 0, 0]} />
+                    <Bar dataKey="Ô 2" fill="#1B5E3A" radius={[2, 2, 0, 0]} />
+                    <Bar dataKey="Ô 3" fill="#529972" radius={[2, 2, 0, 0]} />
                   </BarChart>
                 </ResponsiveContainer>
               </div>
             </div>
 
-            <div className="rounded-lg border border-[#DDE4DC] bg-white p-5">
+            <div className="rounded border border-hairline bg-surface p-5">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
-                  <h3 className="text-sm font-bold text-[#173428]">
+                  <h3 className="text-sm font-bold text-ink">
                     Diễn biến sinh trưởng TB — {tdMetricMeta[tdMetric].label}
                   </h3>
-                  <p className="text-xs text-[#4A5D54]">
+                  <p className="text-xs text-muted">
                     Tính trên các cây mẫu còn sống theo từng tháng (T4–T10/2026)
                   </p>
                 </div>
@@ -901,7 +933,7 @@ export function GreenhouseLogbookSection({
                   onChange={(e) =>
                     setTdMetric(e.target.value as 'plantHeightCm' | 'stemDiameterCm' | 'leafLengthCm')
                   }
-                  className="rounded border border-[#CFD8CE] bg-[#F8F9F6] px-2.5 py-1 text-xs font-medium text-[#173428]"
+                  className="rounded border border-hairline-strong bg-paper px-2.5 py-1 text-xs font-medium text-ink"
                 >
                   <option value="plantHeightCm">Chiều cao thân (cm)</option>
                   <option value="stemDiameterCm">Đường kính thân (cm)</option>
@@ -911,9 +943,9 @@ export function GreenhouseLogbookSection({
               <div className="mt-4 h-60">
                 <ResponsiveContainer width="100%" height="100%">
                   <LineChart data={tdGrowthAvg} margin={{ top: 8, right: 12, left: -12, bottom: 0 }}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="#E5EAE4" />
-                    <XAxis dataKey="month" tick={{ fontSize: 11, fill: '#4A5D54' }} />
-                    <YAxis tick={{ fontSize: 11, fill: '#4A5D54' }} />
+                    <CartesianGrid strokeDasharray="3 3" stroke="#E3E1D8" />
+                    <XAxis dataKey="month" tick={{ fontSize: 11, fill: '#53665D' }} />
+                    <YAxis tick={{ fontSize: 11, fill: '#53665D' }} />
                     <Tooltip
                       formatter={(val: number) => [`${val} ${tdMetricMeta[tdMetric].unit}`, 'Trung bình']}
                     />
@@ -921,8 +953,8 @@ export function GreenhouseLogbookSection({
                       type="monotone"
                       dataKey="avg"
                       name="Giá trị TB"
-                      stroke="#173428"
-                      strokeWidth={2.5}
+                      stroke="#162B22"
+                      strokeWidth={2.4}
                       dot={{ r: 3.5 }}
                     />
                   </LineChart>
@@ -931,13 +963,13 @@ export function GreenhouseLogbookSection({
             </div>
           </div>
 
-          <div className="rounded-lg border border-[#DDE4DC] bg-white p-5">
+          <div className="rounded border border-hairline bg-surface p-5">
             <div className="flex flex-wrap items-center justify-between gap-3 pb-4">
               <div>
-                <h3 className="text-sm font-bold text-[#173428]">
+                <h3 className="text-sm font-bold text-ink">
                   Số liệu đo đếm 30 cây mẫu Thất diệp nhất chi hoa — {tdMetricMeta[tdMetric].label}
                 </h3>
-                <p className="text-xs text-[#4A5D54]">
+                <p className="text-xs text-muted">
                   Trích xuất nguyên bản từ Bảng 3.4 (Ô 1–3, mỗi ô 10 cây mẫu cố định)
                 </p>
               </div>
@@ -949,8 +981,8 @@ export function GreenhouseLogbookSection({
                     onClick={() => setTdPlotFilter(p)}
                     className={`rounded px-2.5 py-1 text-xs font-medium ${
                       tdPlotFilter === p
-                        ? 'bg-[#173428] text-white'
-                        : 'border border-[#DDE4DC] bg-white text-[#314A3E]'
+                        ? 'bg-ink text-white'
+                        : 'border border-hairline bg-surface text-ink-body hover:bg-paper-subtle'
                     }`}
                   >
                     {p === 'ALL' ? 'Cả 3 ô' : p}
@@ -959,9 +991,9 @@ export function GreenhouseLogbookSection({
                 <button
                   type="button"
                   onClick={() => exportGrowthCsv('that-diep', tdMetric, data.thatDiep[tdMetric])}
-                  className="inline-flex items-center gap-1 rounded border border-[#DDE4DC] bg-white px-3 py-1 text-xs font-semibold text-[#173428] hover:bg-[#EDF5F0]"
+                  className="inline-flex items-center gap-1 rounded border border-hairline-strong bg-surface px-3 py-1 text-xs font-semibold text-ink hover:bg-paper-subtle"
                 >
-                  <Download className="h-3.5 w-3.5 text-[#1F6E43]" />
+                  <Download className="h-3.5 w-3.5 text-emerald" aria-hidden="true" />
                   <span>Xuất CSV</span>
                 </button>
               </div>
@@ -970,7 +1002,7 @@ export function GreenhouseLogbookSection({
             <div className="overflow-x-auto">
               <table className="w-full min-w-[640px] border-collapse text-xs">
                 <thead>
-                  <tr className="border-y border-[#DDE4DC] bg-[#F8F9F6] text-[#314A3E]">
+                  <tr className="border-y border-hairline bg-paper text-muted">
                     <th className="px-3 py-2 text-left font-semibold">Ô theo dõi</th>
                     <th className="px-3 py-2 text-center font-semibold">Cây số</th>
                     {MONTH_KEYS.map((m) => (
@@ -980,13 +1012,13 @@ export function GreenhouseLogbookSection({
                     ))}
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#EBF0EA]">
+                <tbody className="divide-y divide-hairline">
                   {data.thatDiep[tdMetric]
                     .filter((r) => tdPlotFilter === 'ALL' || r.plot === tdPlotFilter)
                     .map((row) => (
-                      <tr key={`${row.plot}-${row.plantNo}`} className="hover:bg-[#F8F9F6]">
-                        <td className="px-3 py-1.5 font-semibold text-[#173428]">{row.plot}</td>
-                        <td className="font-mono-sci px-3 py-1.5 text-center text-[#4A5D54]">
+                      <tr key={`${row.plot}-${row.plantNo}`} className="hover:bg-paper/70">
+                        <td className="px-3 py-2 font-semibold text-ink">{row.plot}</td>
+                        <td className="font-mono-sci px-3 py-2 text-center text-muted">
                           #{row.plantNo}
                         </td>
                         {MONTH_KEYS.map((m) => {
@@ -994,8 +1026,8 @@ export function GreenhouseLogbookSection({
                           return (
                             <td
                               key={m}
-                              className={`font-mono-sci px-3 py-1.5 text-right ${
-                                v === null ? 'text-[#B4C0B9]' : 'text-[#173428]'
+                              className={`font-mono-sci px-3 py-2 text-right ${
+                                v === null ? 'text-hairline-strong' : 'text-ink'
                               }`}
                             >
                               {v === null ? '—' : v}
@@ -1013,36 +1045,40 @@ export function GreenhouseLogbookSection({
 
       {/* TAB 4: DIGITAL FIELD WORK LOG */}
       {subTab === 'worklog' && (
-        <div className="rounded-lg border border-[#DDE4DC] bg-white p-5">
+        <div className="rounded border border-hairline bg-surface p-5">
           <div className="flex flex-wrap items-center justify-between gap-3 pb-4">
             <div>
-              <h3 className="text-sm font-bold text-[#173428]">
+              <h3 className="text-sm font-bold text-ink">
                 Sổ Nhật ký Công việc Thực địa — Quản lý nhà màng (04/2026 – 10/2026)
               </h3>
-              <p className="text-xs text-[#4A5D54]">
+              <p className="text-xs text-muted">
                 Hiển thị {filteredWorkLogs.length}/{data.workLogs.length} bản ghi nhật ký công việc
               </p>
             </div>
 
             <div className="flex flex-wrap items-center gap-2">
               <div className="relative">
-                <Search className="pointer-events-none absolute top-1/2 left-2.5 h-3.5 w-3.5 -translate-y-1/2 text-[#4A5D54]" />
+                <Search
+                  aria-hidden="true"
+                  className="pointer-events-none absolute top-1/2 left-2.5 h-3.5 w-3.5 -translate-y-1/2 text-muted"
+                />
                 <input
                   type="search"
+                  aria-label="Tìm kiếm nhật ký công việc"
                   value={wlSearch}
                   onChange={(e) => setWlSearch(e.target.value)}
                   placeholder="Tìm công việc, ngày..."
-                  className="rounded-md border border-[#CFD8CE] bg-[#F8F9F6] py-1.5 pr-3 pl-8 text-xs focus:border-[#1F6E43] focus:bg-white focus:outline-none"
+                  className="rounded border border-hairline-strong bg-paper py-1.5 pr-3 pl-8 text-xs focus:border-emerald focus:bg-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald/35"
                 />
               </div>
               <select
                 aria-label="Lọc theo tháng"
                 value={wlMonth}
                 onChange={(e) => setWlMonth(e.target.value)}
-                className="rounded-md border border-[#CFD8CE] bg-white px-2.5 py-1.5 text-xs text-[#173428]"
+                className="rounded border border-hairline-strong bg-surface px-2.5 py-1.5 text-xs text-ink"
               >
                 <option value="ALL">Tất cả tháng</option>
-                {['04', '05', '06', '07', '08', '09', '10'].map((m) => (
+                {['04', '05', '06', '07', '08', '09', '10', '11'].map((m) => (
                   <option key={m} value={m}>
                     Tháng {m}/2026
                   </option>
@@ -1051,17 +1087,17 @@ export function GreenhouseLogbookSection({
               <button
                 type="button"
                 onClick={() => setShowWlForm((v) => !v)}
-                className="inline-flex items-center gap-1 rounded-md bg-[#1F6E43] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#175534]"
+                className="inline-flex items-center gap-1 rounded bg-emerald px-3 py-1.5 text-xs font-semibold text-white hover:bg-emerald-hover"
               >
-                <Plus className="h-3.5 w-3.5" />
+                <Plus className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>Thêm nhật ký</span>
               </button>
               <button
                 type="button"
                 onClick={exportWorkLogCsv}
-                className="inline-flex items-center gap-1 rounded-md border border-[#DDE4DC] bg-white px-3 py-1.5 text-xs font-semibold text-[#173428] hover:bg-[#EDF5F0]"
+                className="inline-flex items-center gap-1 rounded border border-hairline-strong bg-surface px-3 py-1.5 text-xs font-semibold text-ink hover:bg-paper-subtle"
               >
-                <Download className="h-3.5 w-3.5 text-[#1F6E43]" />
+                <Download className="h-3.5 w-3.5 text-emerald" aria-hidden="true" />
                 <span>Xuất CSV</span>
               </button>
             </div>
@@ -1070,34 +1106,37 @@ export function GreenhouseLogbookSection({
           {showWlForm && (
             <form
               onSubmit={handleSubmitWorkLog}
-              className="mb-5 rounded-md border border-[#1F6E43]/30 bg-[#F8F9F6] p-4"
+              className="mb-5 rounded border border-emerald/30 bg-paper p-4"
             >
-              <div className="mb-2.5 text-xs font-bold text-[#1F6E43]">
+              <div className="mb-2.5 text-xs font-bold text-emerald">
                 Ghi nhận công việc thực địa mới
               </div>
               {wlError && (
-                <div className="mb-2.5 rounded bg-[#FDF3EF] px-3 py-2 text-xs font-medium text-[#9A3F1E]">
+                <div
+                  role="alert"
+                  className="mb-2.5 rounded bg-terracotta-tint px-3 py-2 text-xs font-medium text-terracotta"
+                >
                   {wlError}
                 </div>
               )}
               <div className="grid gap-3 sm:grid-cols-12">
                 <label className="text-xs sm:col-span-3">
-                  <span className="font-semibold text-[#314A3E]">Ngày thực hiện (dd/mm/yyyy)</span>
+                  <span className="font-semibold text-ink-body">Ngày thực hiện (dd/mm/yyyy)</span>
                   <input
                     type="text"
                     value={wlDate}
                     onChange={(e) => setWlDate(e.target.value)}
-                    className="font-mono-sci mt-1 w-full rounded border border-[#CFD8CE] bg-white px-2.5 py-1.5 text-xs"
+                    className="font-mono-sci mt-1 w-full rounded border border-hairline-strong bg-surface px-2.5 py-1.5 text-xs"
                   />
                 </label>
                 <label className="text-xs sm:col-span-9">
-                  <span className="font-semibold text-[#314A3E]">Nội dung công việc</span>
+                  <span className="font-semibold text-ink-body">Nội dung công việc</span>
                   <input
                     type="text"
                     value={wlContent}
                     onChange={(e) => setWlContent(e.target.value)}
                     placeholder="Ví dụ: Kiểm tra hệ thống tưới nhỏ giọt, đo bổ sung sinh trưởng ô 1–3..."
-                    className="mt-1 w-full rounded border border-[#CFD8CE] bg-white px-2.5 py-1.5 text-xs"
+                    className="mt-1 w-full rounded border border-hairline-strong bg-surface px-2.5 py-1.5 text-xs"
                   />
                 </label>
               </div>
@@ -1105,13 +1144,13 @@ export function GreenhouseLogbookSection({
                 <button
                   type="button"
                   onClick={() => setShowWlForm(false)}
-                  className="rounded border border-[#CFD8CE] bg-white px-3 py-1.5 text-xs font-medium text-[#4A5D54]"
+                  className="rounded border border-hairline-strong bg-surface px-3 py-1.5 text-xs font-medium text-muted"
                 >
                   Hủy
                 </button>
                 <button
                   type="submit"
-                  className="rounded bg-[#1F6E43] px-4 py-1.5 text-xs font-semibold text-white hover:bg-[#175534]"
+                  className="rounded bg-emerald px-4 py-1.5 text-xs font-semibold text-white hover:bg-emerald-hover"
                 >
                   Lưu nhật ký
                 </button>
@@ -1119,23 +1158,35 @@ export function GreenhouseLogbookSection({
             </form>
           )}
 
-          <div className="divide-y divide-[#EBF0EA] border-t border-[#DDE4DC]">
+          <div className="divide-y divide-hairline border-t border-hairline">
             {filteredWorkLogs.map((log) => (
               <div
                 key={log.id}
-                className={`flex flex-col gap-1.5 py-3 sm:flex-row sm:items-start sm:gap-5 ${
-                  log.isCustom ? 'bg-[#EDF5F0]/50 px-2 rounded' : ''
+                className={`flex flex-col gap-1.5 py-3 sm:flex-row sm:items-start sm:justify-between sm:gap-5 ${
+                  log.isCustom ? 'rounded bg-emerald-tint/50 px-2.5' : ''
                 }`}
               >
-                <div className="font-mono-sci shrink-0 text-xs font-semibold text-[#1F6E43] sm:w-28">
-                  {log.date}
-                  {log.isCustom && (
-                    <span className="ml-1.5 rounded bg-[#1F6E43] px-1 py-0.5 text-[9px] text-white">
-                      Mới
-                    </span>
-                  )}
+                <div className="flex flex-col gap-1 sm:flex-row sm:items-start sm:gap-5">
+                  <div className="font-mono-sci shrink-0 text-xs font-semibold text-emerald sm:w-28">
+                    {log.date}
+                    {log.isCustom && (
+                      <span className="ml-1.5 rounded bg-emerald px-1 py-0.5 text-[9px] text-white">
+                        Mới
+                      </span>
+                    )}
+                  </div>
+                  <div className="text-xs leading-relaxed text-ink-body sm:text-sm">{log.content}</div>
                 </div>
-                <div className="text-xs leading-relaxed text-[#2C4036] sm:text-sm">{log.content}</div>
+                {log.isCustom && (
+                  <button
+                    type="button"
+                    aria-label={`Xóa nhật ký ngày ${log.date}`}
+                    onClick={() => onDeleteWorkLog(log.id)}
+                    className="self-end rounded p-1 text-terracotta hover:bg-terracotta-tint sm:self-start"
+                  >
+                    <Trash2 className="h-3.5 w-3.5" />
+                  </button>
+                )}
               </div>
             ))}
           </div>

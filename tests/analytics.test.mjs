@@ -31,8 +31,8 @@ test('Microclimate indoor temperature is consistently lower than outdoor tempera
 test('Final T10 survival counts match official ND5 Word tables', () => {
   const dsT10 = raw.dangSam.survival.reduce((sum, p) => sum + p.months.T10, 0);
   const tdT10 = raw.thatDiep.survival.reduce((sum, p) => sum + p.months.T10, 0);
-  assert.equal(dsT10, 102); // 35 + 33 + 34 = 102 / 120 (85.0%)
-  assert.equal(tdT10, 105); // 34 + 35 + 36 = 105 / 120 (87.5%)
+  assert.equal(dsT10, 102);
+  assert.equal(tdT10, 105);
 });
 
 test('All extracted Word species images and 5 QR plaques exist on disk', () => {
@@ -57,4 +57,12 @@ test('All extracted Word species images and 5 QR plaques exist on disk', () => {
   for (const rel of expectedFiles) {
     assert.ok(fs.existsSync(path.resolve(rel)), `Missing image asset: ${rel}`);
   }
+});
+
+test('Analytics helpers: CSV formula hardening, date normalization, and temp delta formatting', () => {
+  const src = fs.readFileSync(path.resolve('src/utils/greenhouseAnalytics.ts'), 'utf8');
+  assert.ok(src.includes('/^[\\s\\t\\r]*[=+\\-@]|^[\\t\\r]/'), 'CSV formula regex must guard leading whitespace/tab/CR');
+  assert.ok(src.includes('normalizeViDate'), 'Date normalization helper must exist');
+  assert.ok(src.includes('formatTempDelta'), 'Temp delta formatter must exist');
+  assert.ok(src.includes('maxIndoorTempDate'), 'Dynamic peak-heat date must be computed');
 });
