@@ -369,7 +369,9 @@ export function GreenhouseLogbookSection({
               <div className="font-mono-sci mt-1.5 text-xl font-bold text-[#173428]">
                 {mcSummary.minIndoorTemp}°C – {mcSummary.maxIndoorTemp}°C
               </div>
-              <div className="mt-1 text-xs text-[#4A5D54]">Đỉnh nóng: 25/08/2026 (29,3°C)</div>
+              <div className="mt-1 text-xs text-[#4A5D54]">
+                Đỉnh nóng: {mcSummary.maxIndoorTempDate} ({mcSummary.maxIndoorTemp.toFixed(1)}°C)
+              </div>
             </div>
 
             <div className="rounded-lg border border-[#DDE4DC] bg-white p-4">
@@ -524,7 +526,7 @@ export function GreenhouseLogbookSection({
                 onSubmit={handleSubmitMicroclimate}
                 className="mb-5 rounded-md border border-[#1F6E43]/30 bg-[#F8F9F6] p-4"
               >
-                <div className="mb-3 text-xs font-bold text-[#1F6E43] uppercase">
+                <div className="mb-3 text-xs font-bold text-[#1F6E43]">
                   Nhập kỳ theo dõi tiểu khí hậu mới (Lưu tự động trên trình duyệt)
                 </div>
                 {mcError && (
@@ -1070,7 +1072,7 @@ export function GreenhouseLogbookSection({
               onSubmit={handleSubmitWorkLog}
               className="mb-5 rounded-md border border-[#1F6E43]/30 bg-[#F8F9F6] p-4"
             >
-              <div className="mb-2.5 text-xs font-bold text-[#1F6E43] uppercase">
+              <div className="mb-2.5 text-xs font-bold text-[#1F6E43]">
                 Ghi nhận công việc thực địa mới
               </div>
               {wlError && (

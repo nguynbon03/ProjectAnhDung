@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import {
   BookOpen,
   FlaskConical,
@@ -29,6 +29,15 @@ export function SpeciesDatabaseSection({
   const [zoneFilter, setZoneFilter] = useState<'ALL' | 'GREENHOUSE' | 'OUTDOOR' | 'REDBOOK'>('ALL');
   const [detailTab, setDetailTab] = useState<DetailTab>('part1');
   const [lightbox, setLightbox] = useState<{ src: string; caption: string } | null>(null);
+
+  useEffect(() => {
+    if (!lightbox) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setLightbox(null);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [lightbox]);
 
   const filteredSpecies = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -123,7 +132,7 @@ export function SpeciesDatabaseSection({
                     onSelectSpecies(sp.id);
                     setDetailTab('part1');
                   }}
-                  className={`w-full rounded-lg border p-3.5 text-left transition-all ${
+                  className={`w-full rounded-lg border p-3.5 text-left transition-colors ${
                     isSelected
                       ? 'border-[#1F6E43] bg-[#EDF5F0]/70 shadow-xs'
                       : 'border-[#DDE4DC] bg-white hover:border-[#9EB8A9]'
@@ -238,7 +247,7 @@ export function SpeciesDatabaseSection({
                         src={img.src}
                         alt={img.caption}
                         loading="lazy"
-                        className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                        className="h-full w-full object-cover transition-transform duration-300 motion-safe:group-hover:scale-105 motion-reduce:transition-none"
                       />
                     </div>
                     <div className="bg-white p-2.5 text-[11px] leading-snug text-[#314A3E]">
@@ -329,7 +338,7 @@ export function SpeciesDatabaseSection({
                   {/* 1.1 & 1.2 Nomenclature + Taxonomy */}
                   <div className="grid gap-6 md:grid-cols-12">
                     <div className="space-y-3 md:col-span-7">
-                      <h3 className="text-sm font-bold text-[#173428] uppercase">1.1. Tên gọi &amp; Định danh</h3>
+                      <h3 className="text-sm font-bold text-[#173428]">1.1. Tên gọi &amp; Định danh</h3>
                       <dl className="space-y-2 text-sm">
                         <div>
                           <dt className="text-xs font-semibold text-[#4A5D54]">Tên khoa học</dt>
@@ -347,7 +356,7 @@ export function SpeciesDatabaseSection({
                     </div>
 
                     <div className="rounded-md border border-[#DDE4DC] bg-[#F8F9F6] p-4 md:col-span-5">
-                      <h3 className="mb-2.5 flex items-center gap-1.5 text-xs font-bold text-[#1F6E43] uppercase">
+                      <h3 className="mb-2.5 flex items-center gap-1.5 text-xs font-bold text-[#1F6E43]">
                         <Layers className="h-3.5 w-3.5" />
                         <span>1.2. Vị trí phân loại thực vật</span>
                       </h3>
@@ -374,7 +383,7 @@ export function SpeciesDatabaseSection({
 
                   {/* 1.3 Morphology */}
                   <div className="space-y-2.5 border-t border-[#E6ECE5] pt-5">
-                    <h3 className="text-sm font-bold text-[#173428] uppercase">1.3. Đặc điểm hình thái</h3>
+                    <h3 className="text-sm font-bold text-[#173428]">1.3. Đặc điểm hình thái</h3>
                     <div className="space-y-2 text-sm leading-relaxed text-[#2C4036]">
                       {activeSpecies.part1.morphology.map((p, idx) => (
                         <p key={idx}>{p}</p>
@@ -394,7 +403,7 @@ export function SpeciesDatabaseSection({
 
                   {/* 1.4 Distribution & Ecology */}
                   <div className="space-y-3 border-t border-[#E6ECE5] pt-5">
-                    <h3 className="flex items-center gap-1.5 text-sm font-bold text-[#173428] uppercase">
+                    <h3 className="flex items-center gap-1.5 text-sm font-bold text-[#173428]">
                       <MapPin className="h-4 w-4 text-[#1F6E43]" />
                       <span>1.4. Phân bố, đặc điểm sinh học và sinh thái</span>
                     </h3>
@@ -421,20 +430,20 @@ export function SpeciesDatabaseSection({
 
                   {/* 1.5 Parts used, chemistry, uses */}
                   <div className="space-y-3 border-t border-[#E6ECE5] pt-5">
-                    <h3 className="text-sm font-bold text-[#173428] uppercase">
+                    <h3 className="text-sm font-bold text-[#173428]">
                       1.5. Bộ phận dùng, thành phần hóa học &amp; công dụng
                     </h3>
                     <div className="grid gap-4 md:grid-cols-2">
                       <div className="rounded-md border border-[#DDE4DC] p-4 text-sm">
-                        <div className="text-xs font-bold text-[#1F6E43] uppercase">Bộ phận dùng</div>
+                        <div className="text-xs font-bold text-[#1F6E43]">Bộ phận dùng</div>
                         <p className="mt-1 text-[#2C4036]">{activeSpecies.part1.partUsedDetail}</p>
-                        <div className="mt-3 text-xs font-bold text-[#1F6E43] uppercase">Thành phần hóa học</div>
+                        <div className="mt-3 text-xs font-bold text-[#1F6E43]">Thành phần hóa học</div>
                         <p className="mt-1 text-xs leading-relaxed text-[#2C4036]">
                           {activeSpecies.part1.chemicalComposition}
                         </p>
                       </div>
                       <div className="rounded-md border border-[#DDE4DC] p-4 text-sm">
-                        <div className="text-xs font-bold text-[#1F6E43] uppercase">Công dụng chính</div>
+                        <div className="text-xs font-bold text-[#1F6E43]">Công dụng chính</div>
                         <ul className="mt-1.5 list-disc space-y-1.5 pl-4 text-xs leading-relaxed text-[#2C4036]">
                           {activeSpecies.part1.uses.map((u, idx) => (
                             <li key={idx}>{u}</li>
@@ -444,7 +453,7 @@ export function SpeciesDatabaseSection({
                     </div>
                     {activeSpecies.part1.remedies.length > 0 && (
                       <div className="rounded-md bg-[#F8F9F6] p-4">
-                        <div className="text-xs font-bold text-[#173428] uppercase">
+                        <div className="text-xs font-bold text-[#173428]">
                           Một số bài thuốc &amp; ứng dụng y học cổ truyền
                         </div>
                         <ul className="mt-2 list-disc space-y-1.5 pl-4 text-xs leading-relaxed text-[#2C4036]">
@@ -461,7 +470,7 @@ export function SpeciesDatabaseSection({
               {detailTab === 'part2' && (
                 <div className="space-y-6 text-sm leading-relaxed text-[#2C4036]">
                   <div>
-                    <h3 className="text-sm font-bold text-[#173428] uppercase">2.1. Kỹ thuật nhân giống</h3>
+                    <h3 className="text-sm font-bold text-[#173428]">2.1. Kỹ thuật nhân giống</h3>
                     <ul className="mt-2 list-disc space-y-1.5 pl-5">
                       {activeSpecies.part2.propagation.map((item, idx) => (
                         <li key={idx}>{item}</li>
@@ -489,12 +498,12 @@ export function SpeciesDatabaseSection({
                   </div>
 
                   <div className="border-t border-[#E6ECE5] pt-5">
-                    <h3 className="text-sm font-bold text-[#173428] uppercase">
+                    <h3 className="text-sm font-bold text-[#173428]">
                       2.2. Kỹ thuật trồng, chăm sóc &amp; quản lý dịch hại tổng hợp (IPM)
                     </h3>
                     <div className="mt-3 grid gap-5 md:grid-cols-2">
                       <div>
-                        <div className="mb-1.5 text-xs font-bold text-[#1F6E43] uppercase">Chăm sóc &amp; Canh tác</div>
+                        <div className="mb-1.5 text-xs font-bold text-[#1F6E43]">Chăm sóc &amp; Canh tác</div>
                         <ul className="list-disc space-y-1.5 pl-4 text-xs leading-relaxed">
                           {activeSpecies.part2.cultivationAndCare.map((c, idx) => (
                             <li key={idx}>{c}</li>
@@ -502,7 +511,7 @@ export function SpeciesDatabaseSection({
                         </ul>
                       </div>
                       <div>
-                        <div className="mb-1.5 text-xs font-bold text-[#9A3F1E] uppercase">Phòng trừ sâu bệnh (IPM)</div>
+                        <div className="mb-1.5 text-xs font-bold text-[#9A3F1E]">Phòng trừ sâu bệnh (IPM)</div>
                         <ul className="list-disc space-y-1.5 pl-4 text-xs leading-relaxed">
                           {activeSpecies.part2.pestManagement.map((p, idx) => (
                             <li key={idx}>{p}</li>
@@ -513,7 +522,7 @@ export function SpeciesDatabaseSection({
                   </div>
 
                   <div className="border-t border-[#E6ECE5] pt-5">
-                    <h3 className="text-sm font-bold text-[#173428] uppercase">
+                    <h3 className="text-sm font-bold text-[#173428]">
                       2.3. Thu hoạch, sơ chế, đóng gói &amp; bảo quản
                     </h3>
                     <div className="mt-3 grid gap-5 md:grid-cols-2">
@@ -543,7 +552,7 @@ export function SpeciesDatabaseSection({
 
                   {/* Quality Threshold Table */}
                   <div>
-                    <h3 className="mb-2.5 text-xs font-bold text-[#173428] uppercase">
+                    <h3 className="mb-2.5 text-xs font-bold text-[#173428]">
                       Chỉ tiêu kiểm nghiệm &amp; định lượng dược liệu
                     </h3>
                     <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
@@ -563,19 +572,19 @@ export function SpeciesDatabaseSection({
 
                   <div className="grid gap-4 border-t border-[#E6ECE5] pt-5 md:grid-cols-2">
                     <div>
-                      <div className="text-xs font-bold text-[#1F6E43] uppercase">Mô tả đại thể</div>
+                      <div className="text-xs font-bold text-[#1F6E43]">Mô tả đại thể</div>
                       <p className="mt-1 text-xs leading-relaxed">{activeSpecies.part3.macroscopic}</p>
                     </div>
                     <div>
-                      <div className="text-xs font-bold text-[#1F6E43] uppercase">Vi phẫu</div>
+                      <div className="text-xs font-bold text-[#1F6E43]">Vi phẫu</div>
                       <p className="mt-1 text-xs leading-relaxed">{activeSpecies.part3.microscopic}</p>
                     </div>
                     <div>
-                      <div className="text-xs font-bold text-[#1F6E43] uppercase">Đặc điểm bột</div>
+                      <div className="text-xs font-bold text-[#1F6E43]">Đặc điểm bột</div>
                       <p className="mt-1 text-xs leading-relaxed">{activeSpecies.part3.powder}</p>
                     </div>
                     <div>
-                      <div className="text-xs font-bold text-[#1F6E43] uppercase">Định tính / Định lượng</div>
+                      <div className="text-xs font-bold text-[#1F6E43]">Định tính / Định lượng</div>
                       <p className="mt-1 text-xs leading-relaxed">{activeSpecies.part3.identification}</p>
                     </div>
                   </div>

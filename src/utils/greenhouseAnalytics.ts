@@ -44,6 +44,7 @@ export interface MicroclimateSummary {
   avgOutdoorHumidity: number;
   adjustedCount: number;
   maxIndoorTemp: number;
+  maxIndoorTempDate: string;
   minIndoorTemp: number;
 }
 
@@ -58,6 +59,7 @@ export function computeMicroclimateSummary(entries: MicroclimateEntry[]): Microc
       avgOutdoorHumidity: 0,
       adjustedCount: 0,
       maxIndoorTemp: 0,
+      maxIndoorTempDate: '—',
       minIndoorTemp: 0,
     };
   }
@@ -67,7 +69,14 @@ export function computeMicroclimateSummary(entries: MicroclimateEntry[]): Microc
   const sumInH = entries.reduce((acc, e) => acc + e.indoorHumidity, 0);
   const sumOutH = entries.reduce((acc, e) => acc + e.outdoorHumidity, 0);
   const adjustedCount = entries.filter((e) => e.adjusted).length;
-  const maxIndoorTemp = Math.max(...entries.map((e) => e.indoorTemp));
+  let peakEntry = entries[0];
+  for (const e of entries) {
+    if (e.indoorTemp >= peakEntry.indoorTemp) {
+      peakEntry = e;
+    }
+  }
+  const maxIndoorTemp = peakEntry.indoorTemp;
+  const maxIndoorTempDate = peakEntry.date;
   const minIndoorTemp = Math.min(...entries.map((e) => e.indoorTemp));
 
   return {
@@ -79,6 +88,7 @@ export function computeMicroclimateSummary(entries: MicroclimateEntry[]): Microc
     avgOutdoorHumidity: Number((sumOutH / n).toFixed(1)),
     adjustedCount,
     maxIndoorTemp,
+    maxIndoorTempDate,
     minIndoorTemp,
   };
 }

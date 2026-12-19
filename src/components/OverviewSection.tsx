@@ -211,14 +211,14 @@ export function OverviewSection({
                 key={sp.id}
                 type="button"
                 onClick={() => onOpenSpecies(sp.id)}
-                className="group flex flex-col overflow-hidden rounded-lg border border-[#DDE4DC] bg-white text-left transition-all hover:border-[#1F6E43] hover:shadow-sm"
+                className="group flex flex-col overflow-hidden rounded-lg border border-[#DDE4DC] bg-white text-left transition-[border-color,box-shadow] hover:border-[#1F6E43] hover:shadow-sm"
               >
                 <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#EEF2ED]">
                   <img
                     src={thumb}
                     alt={sp.commonName}
                     loading="lazy"
-                    className={`h-full w-full transition-transform duration-300 group-hover:scale-103 ${
+                    className={`h-full w-full transition-transform duration-300 motion-safe:group-hover:scale-103 motion-reduce:transition-none ${
                       sp.images.length > 0 ? 'object-cover' : 'object-contain bg-white p-2'
                     }`}
                   />

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { ExternalLink, FileText, ZoomIn, X } from 'lucide-react';
 import { SPECIES_DATABASE } from '../data/speciesData';
 
@@ -8,6 +8,15 @@ interface QrPlaquesSectionProps {
 
 export function QrPlaquesSection({ onOpenSpecies }: QrPlaquesSectionProps) {
   const [zoomed, setZoomed] = useState<{ src: string; title: string } | null>(null);
+
+  useEffect(() => {
+    if (!zoomed) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setZoomed(null);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [zoomed]);
 
   return (
     <div className="space-y-6">
