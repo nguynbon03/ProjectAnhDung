@@ -1,0 +1,1 @@
+{"root":["./src/app.tsx","./src/main.tsx","./src/components/greenhouselogbooksection.tsx","./src/components/header.tsx","./src/components/overviewsection.tsx","./src/components/qrplaquessection.tsx","./src/components/speciesdatabasesection.tsx","./src/data/speciesdata.ts","./src/utils/greenhouseanalytics.ts"],"version":"5.9.3"}

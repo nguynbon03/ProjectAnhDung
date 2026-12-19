@@ -1,0 +1,41 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --surface-paper: #F8F9F6;
+    --surface-card: #FFFFFF;
+    --ink-primary: #173428;
+    --ink-secondary: #4A5D54;
+    --accent-emerald: #1F6E43;
+    --border-hairline: #DDE4DC;
+  }
+
+  body {
+    font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--surface-paper);
+    color: var(--ink-primary);
+  }
+
+  .font-serif-sci {
+    font-family: 'Lora', Georgia, serif;
+  }
+
+  .font-mono-sci {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media print {
+  header, nav, .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+}

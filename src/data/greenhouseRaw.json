@@ -1,0 +1,2908 @@
+{
+  "workLogs": [
+    {
+      "id": 1,
+      "date": "01/04/2026",
+      "content": "Kiểm tra diện tích 150 m² Đẳng sâm và 150 m² Thất diệp nhất chi hoa; xác định các ô và cây theo dõi cố định; tạo bảng dữ liệu điện tử phục vụ cập nhật kết quả Nội dung 5."
+    },
+    {
+      "id": 2,
+      "date": "03/04/2026",
+      "content": "Kiểm tra bộ hẹn giờ, bộ lọc, đường ống, đầu tưới, lưới che và cửa thông gió; vận hành thử hệ thống tưới; cài đặt thời điểm tưới vào 6 giờ 15 phút và 16 giờ 30 phút hằng ngày."
+    },
+    {
+      "id": 3,
+      "date": "05/04/2026",
+      "content": "Theo dõi nhiệt độ và độ ẩm không khí từ 13–14 giờ; kiểm tra tình trạng thông gió, che sáng và độ ẩm bề mặt luống; cập nhật kết quả vào bảng dữ liệu điện tử."
+    },
+    {
+      "id": 4,
+      "date": "15/04/2026",
+      "content": "Theo dõi nhiệt độ và độ ẩm không khí từ 13–14 giờ; kiểm tra hoạt động của hệ thống tưới và điều kiện tiểu khí hậu trong nhà màng; ghi nhận biện pháp điều chỉnh khi cần thiết."
+    },
+    {
+      "id": 5,
+      "date": "25/04/2026",
+      "content": "Theo dõi nhiệt độ và độ ẩm không khí từ 13–14 giờ. Kiểm kê tỷ lệ sống; đo chiều dài thân, đường kính thân và số nhánh của Đẳng sâm; đo chiều cao thân, đường kính thân và chiều dài lá của Thất diệp nhất chi hoa."
+    },
+    {
+      "id": 6,
+      "date": "30/04/2026",
+      "content": "Kiểm tra, chuẩn hóa và tổng hợp dữ liệu tháng 4/2026; đối chiếu số liệu tiểu khí hậu, sinh trưởng và tình trạng vận hành hệ thống."
+    },
+    {
+      "id": 7,
+      "date": "05/05/2026",
+      "content": "Theo dõi nhiệt độ và độ ẩm không khí từ 13–14 giờ; kiểm tra độ ẩm luống, độ đồng đều phân bố nước, lưới che và thông gió; cập nhật dữ liệu theo dõi."
+    },
+    {
+      "id": 8,
+      "date": "15/05/2026",
+      "content": "Theo dõi nhiệt độ và độ ẩm không khí từ 13–14 giờ; kiểm tra bộ hẹn giờ, bộ lọc và đầu tưới; ghi nhận các nội dung điều chỉnh chế độ vận hành."
+    },
+    {
+      "id": 9,
+      "date": "25/05/2026",
+      "content": "Theo dõi nhiệt độ và độ ẩm không khí từ 13–14 giờ. Kiểm kê tỷ lệ sống và đo các chỉ tiêu sinh trưởng định kỳ của hai loài tại các ô theo dõi."
+    },
+    {
+      "id": 10,
+      "date": "29/05/2026",
+      "content": "Kiểm tra và tổng hợp dữ liệu tháng 5/2026; rà soát các giá trị có biến động lớn; đối chiếu kết quả giữa các ô theo dõi."
+    },
+    {
+      "id": 11,
+      "date": "31/05/2026",
+      "content": "Chuẩn bị sơ đồ ô, danh sách cây theo dõi, dụng cụ đo, biểu mẫu dữ liệu điện tử và nội dung kiểm tra phục vụ đợt công tác từ ngày 01–03/06/2026."
+    },
+    {
+      "id": 12,
+      "date": "01/06/2026",
+      "content": "Kiểm tra hiện trạng hai khu bảo tồn trong nhà màng; xác định vị trí các ô theo dõi; đối chiếu mã ô, mã cây và số lượng cây; kiểm tra hệ thống tưới, lưới che và cửa thông gió."
+    },
+    {
+      "id": 13,
+      "date": "02/06/2026",
+      "content": "Rà soát nguồn gốc, thời gian trồng và đặc điểm hình thái của các mẫu nguồn gen; chụp ảnh hiện trạng; và tên tệp dữ liệu; đối chiếu kết quả tháng 4–5/2026."
+    },
+    {
+      "id": 14,
+      "date": "03/06/2026",
+      "content": "Đo kiểm tra các chỉ tiêu sinh trưởng của hai loài; kiểm tra dữ liệu nhiệt độ, độ ẩm và chế độ tưới; cập nhật kết quả theo từng ô."
+    },
+    {
+      "id": 15,
+      "date": "05/06/2026",
+      "content": "Theo dõi nhiệt độ và độ ẩm không khí từ 13–14 giờ; kiểm tra tình trạng ẩm luống, thông gió và che sáng; cập nhật kết quả vào bảng dữ liệu điện tử."
+    },
+    {
+      "id": 16,
+      "date": "15/06/2026",
+      "content": "Theo dõi nhiệt độ và độ ẩm không khí từ 13–14 giờ; kiểm tra thời gian tưới thực tế, hoạt động của bộ hẹn giờ và khả năng thoát ẩm sau tưới."
+    },
+    {
+      "id": 17,
+      "date": "25/06/2026",
+      "content": "Theo dõi nhiệt độ và độ ẩm không khí từ 13–14 giờ. Kiểm kê tỷ lệ sống và đo các chỉ tiêu sinh trưởng tháng 6/2026 của Đẳng sâm và Thất diệp nhất chi hoa."
+    },
+    {
+      "id": 18,
+      "date": "30/06/2026",
+      "content": "Kiểm tra, chuẩn hóa và tổng hợp dữ liệu tháng 6/2026; đối chiếu kết quả tiểu khí hậu, sinh trưởng và vận hành hệ thống."
+    },
+    {
+      "id": 19,
+      "date": "05/07/2026",
+      "content": "Theo dõi nhiệt độ và độ ẩm không khí từ 13–14 giờ; kiểm tra điều kiện tiểu khí hậu trong giai đoạn nóng ẩm; ghi nhận biện pháp điều chỉnh thông gió và che sáng."
+    },
+    {
+      "id": 20,
+      "date": "15/07/2026",
+      "content": "Theo dõi nhiệt độ và độ ẩm không khí từ 13–14 giờ; kiểm tra độ ẩm luống, hoạt động tưới và độ đồng đều phân bố nước."
+    },
+    {
+      "id": 21,
+      "date": "25/07/2026",
+      "content": "Theo dõi nhiệt độ và độ ẩm không khí từ 13–14 giờ. Kiểm kê tỷ lệ sống; đo các chỉ tiêu sinh trưởng tháng 7/2026 và cập nhật số liệu."
+    },
+    {
+      "id": 22,
+      "date": "30/07/2026",
+      "content": "Kiểm tra và tổng hợp dữ liệu tháng 7/2026; rà soát các giá trị bất thường; hoàn thiện dữ liệu tiểu khí hậu và sinh trưởng."
+    },
+    {
+      "id": 23,
+      "date": "31/07/2026",
+      "content": "Chuẩn bị biểu mẫu kiểm tra hệ thống, danh sách cây theo dõi, dụng cụ đo, dữ liệu từ tháng 4–7/2026."
+    },
+    {
+      "id": 24,
+      "date": "05/08/2026",
+      "content": "Theo dõi nhiệt độ và độ ẩm không khí từ 13–14 giờ. Kiểm tra hiện trạng khu Đẳng sâm và Thất diệp nhất chi hoa; kiểm tra lưới che, cửa thông gió, bộ hẹn giờ, bộ lọc, đường ống và đầu tưới."
+    },
+    {
+      "id": 25,
+      "date": "06/08/2026",
+      "content": "Kiểm kê tỷ lệ sống; đo chiều dài thân, đường kính thân và số nhánh của Đẳng sâm; đo chiều cao thân, đường kính thân và chiều dài lá của Thất diệp nhất chi hoa; cập nhật dữ liệu theo từng ô."
+    },
+    {
+      "id": 26,
+      "date": "07/08/2026",
+      "content": "Kiểm tra, đối chiếu và bổ sung dữ liệu còn thiếu; rà soát ảnh hiện trạng, bảng theo dõi tiểu khí hậu, số liệu sinh trưởng và tình trạng vận hành hệ thống; tổng hợp kết quả đợt công tác."
+    },
+    {
+      "id": 27,
+      "date": "15/08/2026",
+      "content": "Theo dõi nhiệt độ và độ ẩm không khí từ 13–14 giờ; kiểm tra thông gió, che sáng và độ ẩm luống trong điều kiện nhiệt độ cao; cập nhật biện pháp điều chỉnh."
+    },
+    {
+      "id": 28,
+      "date": "25/08/2026",
+      "content": "Theo dõi nhiệt độ và độ ẩm không khí từ 13–14 giờ. Kiểm kê tỷ lệ sống; đo bổ sung các chỉ tiêu sinh trưởng và cập nhật kết quả tháng 8/2026."
+    },
+    {
+      "id": 29,
+      "date": "31/08/2026",
+      "content": "Kiểm tra, chuẩn hóa và tổng hợp dữ liệu tháng 8/2026; đối chiếu kết quả giữa các ô; kiểm tra tính đầy đủ của dữ liệu và ảnh hiện trạng."
+    },
+    {
+      "id": 30,
+      "date": "04/09/2026",
+      "content": "Rà soát dữ liệu tiểu khí hậu, sinh trưởng, vận hành hệ thống và hồ sơ ảnh; chuẩn bị nội dung kiểm tra thực tế mô hình từ ngày 08–10/09/2026."
+    },
+    {
+      "id": 31,
+      "date": "05/09/2026",
+      "content": "Theo dõi nhiệt độ và độ ẩm không khí từ 13–14 giờ; kiểm tra chế độ tưới, thông gió, che sáng và độ ẩm luống; cập nhật kết quả theo dõi."
+    },
+    {
+      "id": 32,
+      "date": "08/09/2026",
+      "content": "Kiểm tra hiện trạng mô hình, tình hình sinh trưởng của hai loài, hệ thống tưới, lưới che và thông gió; đối chiếu hồ sơ dữ liệu với hiện trạng từng ô."
+    },
+    {
+      "id": 33,
+      "date": "09/09/2026",
+      "content": "Tổng hợp và trình bày tiến độ thực hiện Nội dung 5; kiểm tra thực tế mô hình; đo kiểm tra, bổ sung số liệu sinh trưởng và tiểu khí hậu; hoàn thiện ảnh minh chứng."
+    },
+    {
+      "id": 34,
+      "date": "10/09/2026",
+      "content": "Rà soát nội dung sau kiểm tra; đối chiếu dữ liệu giữa các bảng tổng hợp và hồ sơ điện tử; hoàn thiện các nội dung cần bổ sung của đợt công tác."
+    },
+    {
+      "id": 35,
+      "date": "15/09/2026",
+      "content": "Theo dõi nhiệt độ và độ ẩm không khí từ 13–14 giờ; kiểm tra chế độ thông gió và tưới khi nhiệt độ giảm; cập nhật biện pháp điều chỉnh."
+    },
+    {
+      "id": 36,
+      "date": "25/09/2026",
+      "content": "Theo dõi nhiệt độ và độ ẩm không khí từ 13–14 giờ. Kiểm kê tỷ lệ sống và đo các chỉ tiêu sinh trưởng tháng 9/2026 của hai loài."
+    },
+    {
+      "id": 37,
+      "date": "30/09/2026",
+      "content": "Kiểm tra, chuẩn hóa và tổng hợp dữ liệu tháng 9/2026; rà soát các giá trị chưa hợp lý và hoàn thiện bảng dữ liệu theo dõi."
+    },
+    {
+      "id": 38,
+      "date": "05/10/2026",
+      "content": "Theo dõi nhiệt độ và độ ẩm không khí từ 13–14 giờ; kiểm tra chế độ tưới và thông gió trong điều kiện nhiệt độ giảm; cập nhật kết quả."
+    },
+    {
+      "id": 39,
+      "date": "15/10/2026",
+      "content": "Theo dõi nhiệt độ và độ ẩm không khí từ 13–14 giờ; kiểm tra bộ hẹn giờ, bộ lọc, đường ống, đầu tưới và độ ẩm luống; ghi nhận tình trạng vận hành."
+    },
+    {
+      "id": 40,
+      "date": "25/10/2026",
+      "content": "Theo dõi nhiệt độ và độ ẩm không khí từ 13–14 giờ. Kiểm kê tỷ lệ sống và đo các chỉ tiêu sinh trưởng cuối kỳ của Đẳng sâm và Thất diệp nhất chi hoa."
+    },
+    {
+      "id": 41,
+      "date": "26/10/2026",
+      "content": "Kiểm tra, chuẩn hóa và tổng hợp dữ liệu tháng 10/2026; rà soát kết quả theo dõi tiểu khí hậu, sinh trưởng và vận hành hệ thống."
+    },
+    {
+      "id": 42,
+      "date": "27/10/2026",
+      "content": "Đối chiếu toàn bộ dữ liệu từ tháng 4 đến tháng 10/2026; kiểm tra tính thống nhất giữa bảng số liệu, ảnh hiện trạng và hồ sơ điện tử; hoàn thiện dữ liệu phục vụ báo cáo Nội dung 5."
+    }
+  ],
+  "microclimate": [
+    {
+      "id": 1,
+      "date": "05/4/2026",
+      "timeWindow": "13–14 giờ",
+      "indoorTemp": 21.7,
+      "indoorHumidity": 80.0,
+      "adjusted": true,
+      "adjustmentAction": "Mở thông gió nhẹ để giảm ẩm",
+      "note": "Trời mát, độ ẩm cao",
+      "outdoorTemp": 34.0,
+      "outdoorHumidity": 39.0
+    },
+    {
+      "id": 2,
+      "date": "15/4/2026",
+      "timeWindow": "13–14 giờ",
+      "indoorTemp": 23.1,
+      "indoorHumidity": 76.8,
+      "adjusted": false,
+      "adjustmentAction": "Duy trì chế độ vận hành",
+      "note": "Tiểu khí hậu ổn định",
+      "outdoorTemp": 36.0,
+      "outdoorHumidity": 36.5
+    },
+    {
+      "id": 3,
+      "date": "25/4/2026",
+      "timeWindow": "13–14 giờ",
+      "indoorTemp": 24.8,
+      "indoorHumidity": 72.7,
+      "adjusted": true,
+      "adjustmentAction": "Tăng thông gió, duy trì lưới che và kiểm tra độ ẩm luống",
+      "note": "Nhiệt độ tăng, độ ẩm giảm",
+      "outdoorTemp": 31.0,
+      "outdoorHumidity": 50.6
+    },
+    {
+      "id": 4,
+      "date": "05/5/2026",
+      "timeWindow": "13–14 giờ",
+      "indoorTemp": 22.8,
+      "indoorHumidity": 79.4,
+      "adjusted": true,
+      "adjustmentAction": "Mở tăng cửa thông gió để giảm ẩm",
+      "note": "Độ ẩm tương đối cao",
+      "outdoorTemp": 31.0,
+      "outdoorHumidity": 49.0
+    },
+    {
+      "id": 5,
+      "date": "15/5/2026",
+      "timeWindow": "13–14 giờ",
+      "indoorTemp": 24.6,
+      "indoorHumidity": 75.6,
+      "adjusted": false,
+      "adjustmentAction": "Duy trì chế độ tưới và thông gió",
+      "note": "Điều kiện tương đối ổn định",
+      "outdoorTemp": 36.0,
+      "outdoorHumidity": 39.3
+    },
+    {
+      "id": 6,
+      "date": "25/5/2026",
+      "timeWindow": "13–14 giờ",
+      "indoorTemp": 26.1,
+      "indoorHumidity": 72.4,
+      "adjusted": true,
+      "adjustmentAction": "Duy trì lưới che, tăng thông gió và kiểm tra độ ẩm luống",
+      "note": "Nắng nóng, độ ẩm giảm",
+      "outdoorTemp": 39.0,
+      "outdoorHumidity": 34.9
+    },
+    {
+      "id": 7,
+      "date": "05/6/2026",
+      "timeWindow": "13–14 giờ",
+      "indoorTemp": 25.1,
+      "indoorHumidity": 84.8,
+      "adjusted": true,
+      "adjustmentAction": "Mở tăng cửa thông gió, tăng thoát ẩm sau tưới",
+      "note": "Độ ẩm cao",
+      "outdoorTemp": 30.0,
+      "outdoorHumidity": 63.6
+    },
+    {
+      "id": 8,
+      "date": "15/6/2026",
+      "timeWindow": "13–14 giờ",
+      "indoorTemp": 26.9,
+      "indoorHumidity": 81.5,
+      "adjusted": true,
+      "adjustmentAction": "Mở thông gió mái và vách",
+      "note": "Điều kiện nóng ẩm",
+      "outdoorTemp": 31.0,
+      "outdoorHumidity": 64.3
+    },
+    {
+      "id": 9,
+      "date": "25/6/2026",
+      "timeWindow": "13–14 giờ",
+      "indoorTemp": 28.4,
+      "indoorHumidity": 77.3,
+      "adjusted": true,
+      "adjustmentAction": "Mở tối đa cửa thông gió, duy trì lưới che và kiểm tra độ ẩm luống",
+      "note": "Nhiệt độ cao",
+      "outdoorTemp": 30.0,
+      "outdoorHumidity": 70.5
+    },
+    {
+      "id": 10,
+      "date": "05/7/2026",
+      "timeWindow": "13–14 giờ",
+      "indoorTemp": 25.4,
+      "indoorHumidity": 86.0,
+      "adjusted": true,
+      "adjustmentAction": "Tăng thông gió để hạn chế tích tụ ẩm",
+      "note": "Độ ẩm cao",
+      "outdoorTemp": 31.0,
+      "outdoorHumidity": 62.0
+    },
+    {
+      "id": 11,
+      "date": "15/7/2026",
+      "timeWindow": "13–14 giờ",
+      "indoorTemp": 27.1,
+      "indoorHumidity": 82.7,
+      "adjusted": true,
+      "adjustmentAction": "Mở thông gió mái và vách, kiểm tra chế độ tưới",
+      "note": "Nóng ẩm",
+      "outdoorTemp": 35.0,
+      "outdoorHumidity": 52.7
+    },
+    {
+      "id": 12,
+      "date": "25/7/2026",
+      "timeWindow": "13–14 giờ",
+      "indoorTemp": 28.5,
+      "indoorHumidity": 78.8,
+      "adjusted": true,
+      "adjustmentAction": "Mở tối đa cửa thông gió, duy trì lưới che",
+      "note": "Nhiệt độ cao",
+      "outdoorTemp": 36.0,
+      "outdoorHumidity": 51.5
+    },
+    {
+      "id": 13,
+      "date": "05/8/2026",
+      "timeWindow": "13–14 giờ",
+      "indoorTemp": 25.8,
+      "indoorHumidity": 84.1,
+      "adjusted": true,
+      "adjustmentAction": "Tăng thông gió sau tưới",
+      "note": "Độ ẩm cao",
+      "outdoorTemp": 31.0,
+      "outdoorHumidity": 62.1
+    },
+    {
+      "id": 14,
+      "date": "15/8/2026",
+      "timeWindow": "13–14 giờ",
+      "indoorTemp": 27.7,
+      "indoorHumidity": 80.6,
+      "adjusted": true,
+      "adjustmentAction": "Mở tối đa cửa thông gió, duy trì lưới che",
+      "note": "Điều kiện nóng ẩm",
+      "outdoorTemp": 37.0,
+      "outdoorHumidity": 47.6
+    },
+    {
+      "id": 15,
+      "date": "25/8/2026",
+      "timeWindow": "13–14 giờ",
+      "indoorTemp": 29.3,
+      "indoorHumidity": 76.5,
+      "adjusted": true,
+      "adjustmentAction": "Mở tối đa thông gió, duy trì che sáng và kiểm tra độ ẩm luống",
+      "note": "Nhiệt độ cao nhất trong kỳ",
+      "outdoorTemp": 33.0,
+      "outdoorHumidity": 61.9
+    },
+    {
+      "id": 16,
+      "date": "05/9/2026",
+      "timeWindow": "13–14 giờ",
+      "indoorTemp": 26.2,
+      "indoorHumidity": 75.2,
+      "adjusted": true,
+      "adjustmentAction": "Duy trì thông gió và kiểm tra độ ẩm luống",
+      "note": "Thời tiết còn nóng",
+      "outdoorTemp": 28.0,
+      "outdoorHumidity": 67.7
+    },
+    {
+      "id": 17,
+      "date": "15/9/2026",
+      "timeWindow": "13–14 giờ",
+      "indoorTemp": 24.9,
+      "indoorHumidity": 78.0,
+      "adjusted": false,
+      "adjustmentAction": "Duy trì chế độ vận hành",
+      "note": "Điều kiện ổn định",
+      "outdoorTemp": 27.0,
+      "outdoorHumidity": 68.9
+    },
+    {
+      "id": 18,
+      "date": "25/9/2026",
+      "timeWindow": "13–14 giờ",
+      "indoorTemp": 23.3,
+      "indoorHumidity": 80.8,
+      "adjusted": true,
+      "adjustmentAction": "Khép bớt cửa thông gió, duy trì thông gió nhẹ để hạn chế ẩm",
+      "note": "Nhiệt độ giảm, độ ẩm tăng",
+      "outdoorTemp": 33.0,
+      "outdoorHumidity": 45.9
+    },
+    {
+      "id": 19,
+      "date": "05/10/2026",
+      "timeWindow": "13–14 giờ",
+      "indoorTemp": 23.6,
+      "indoorHumidity": 71.5,
+      "adjusted": true,
+      "adjustmentAction": "Kiểm tra độ ẩm luống, duy trì tưới theo lịch",
+      "note": "Không khí tương đối khô",
+      "outdoorTemp": 27.0,
+      "outdoorHumidity": 58.4
+    },
+    {
+      "id": 20,
+      "date": "15/10/2026",
+      "timeWindow": "13–14 giờ",
+      "indoorTemp": 22.1,
+      "indoorHumidity": 74.7,
+      "adjusted": false,
+      "adjustmentAction": "Duy trì chế độ vận hành",
+      "note": "Điều kiện tương đối ổn định",
+      "outdoorTemp": 33.0,
+      "outdoorHumidity": 39.4
+    },
+    {
+      "id": 21,
+      "date": "25/10/2026",
+      "timeWindow": "13–14 giờ",
+      "indoorTemp": 20.3,
+      "indoorHumidity": 77.6,
+      "adjusted": true,
+      "adjustmentAction": "Khép bớt cửa thông gió, duy trì thông gió nhẹ ban ngày",
+      "note": "Nhiệt độ giảm rõ",
+      "outdoorTemp": 33.0,
+      "outdoorHumidity": 36.7
+    }
+  ],
+  "dangSam": {
+    "areaM2": 150,
+    "survival": [
+      {
+        "plot": "Ô 1",
+        "initialCount": 40,
+        "months": {
+          "T4": 40,
+          "T5": 40,
+          "T6": 40,
+          "T7": 39,
+          "T8": 36,
+          "T9": 35,
+          "T10": 35
+        }
+      },
+      {
+        "plot": "Ô 2",
+        "initialCount": 40,
+        "months": {
+          "T4": 40,
+          "T5": 39,
+          "T6": 39,
+          "T7": 37,
+          "T8": 36,
+          "T9": 34,
+          "T10": 33
+        }
+      },
+      {
+        "plot": "Ô 3",
+        "initialCount": 40,
+        "months": {
+          "T4": 40,
+          "T5": 40,
+          "T6": 40,
+          "T7": 38,
+          "T8": 38,
+          "T9": 37,
+          "T10": 34
+        }
+      }
+    ],
+    "stemLengthCm": [
+      {
+        "plot": "Ô 1",
+        "plantNo": 1,
+        "values": {
+          "T4": 18.3,
+          "T5": 50.2,
+          "T6": 86.1,
+          "T7": null,
+          "T8": null,
+          "T9": null,
+          "T10": null
+        }
+      },
+      {
+        "plot": "Ô 1",
+        "plantNo": 2,
+        "values": {
+          "T4": 21.6,
+          "T5": 57.4,
+          "T6": 120.4,
+          "T7": 131.2,
+          "T8": 138.2,
+          "T9": null,
+          "T10": null
+        }
+      },
+      {
+        "plot": "Ô 1",
+        "plantNo": 3,
+        "values": {
+          "T4": 27.5,
+          "T5": 64.6,
+          "T6": 125.6,
+          "T7": 138.4,
+          "T8": 146.4,
+          "T9": 150.4,
+          "T10": 151.2
+        }
+      },
+      {
+        "plot": "Ô 1",
+        "plantNo": 4,
+        "values": {
+          "T4": 24.0,
+          "T5": null,
+          "T6": null,
+          "T7": null,
+          "T8": null,
+          "T9": null,
+          "T10": null
+        }
+      },
+      {
+        "plot": "Ô 1",
+        "plantNo": 5,
+        "values": {
+          "T4": 24.2,
+          "T5": 62.0,
+          "T6": 123.0,
+          "T7": 135.8,
+          "T8": 144.8,
+          "T9": 150.8,
+          "T10": null
+        }
+      },
+      {
+        "plot": "Ô 1",
+        "plantNo": 6,
+        "values": {
+          "T4": 22.0,
+          "T5": 58.3,
+          "T6": 97.4,
+          "T7": null,
+          "T8": null,
+          "T9": null,
+          "T10": null
+        }
+      },
+      {
+        "plot": "Ô 1",
+        "plantNo": 7,
+        "values": {
+          "T4": 25.2,
+          "T5": 60.0,
+          "T6": 118.0,
+          "T7": 130.8,
+          "T8": 141.8,
+          "T9": 147.8,
+          "T10": 148.3
+        }
+      },
+      {
+        "plot": "Ô 1",
+        "plantNo": 8,
+        "values": {
+          "T4": 27.6,
+          "T5": 36.7,
+          "T6": 67.8,
+          "T7": null,
+          "T8": null,
+          "T9": null,
+          "T10": null
+        }
+      },
+      {
+        "plot": "Ô 1",
+        "plantNo": 9,
+        "values": {
+          "T4": 24.4,
+          "T5": 63.0,
+          "T6": 125.0,
+          "T7": 135.8,
+          "T8": 142.8,
+          "T9": 146.8,
+          "T10": null
+        }
+      },
+      {
+        "plot": "Ô 1",
+        "plantNo": 10,
+        "values": {
+          "T4": 25.4,
+          "T5": 57.4,
+          "T6": 121.4,
+          "T7": 131.2,
+          "T8": 138.2,
+          "T9": 144.2,
+          "T10": 146.7
+        }
+      },
+      {
+        "plot": "Ô 2",
+        "plantNo": 1,
+        "values": {
+          "T4": 28.8,
+          "T5": 68.2,
+          "T6": 127.2,
+          "T7": 135.0,
+          "T8": 147.0,
+          "T9": 153.0,
+          "T10": null
+        }
+      },
+      {
+        "plot": "Ô 2",
+        "plantNo": 2,
+        "values": {
+          "T4": 27.4,
+          "T5": 65.2,
+          "T6": 126.2,
+          "T7": 134.0,
+          "T8": 140.0,
+          "T9": 144.0,
+          "T10": 147.0
+        }
+      },
+      {
+        "plot": "Ô 2",
+        "plantNo": 3,
+        "values": {
+          "T4": 28.2,
+          "T5": 63.2,
+          "T6": null,
+          "T7": null,
+          "T8": null,
+          "T9": null,
+          "T10": null
+        }
+      },
+      {
+        "plot": "Ô 2",
+        "plantNo": 4,
+        "values": {
+          "T4": 27.5,
+          "T5": null,
+          "T6": null,
+          "T7": null,
+          "T8": null,
+          "T9": null,
+          "T10": null
+        }
+      },
+      {
+        "plot": "Ô 2",
+        "plantNo": 5,
+        "values": {
+          "T4": 29.2,
+          "T5": 63.2,
+          "T6": 126.2,
+          "T7": 136.0,
+          "T8": 147.0,
+          "T9": 151.0,
+          "T10": 152.0
+        }
+      },
+      {
+        "plot": "Ô 2",
+        "plantNo": 6,
+        "values": {
+          "T4": 25.4,
+          "T5": 63.6,
+          "T6": 123.6,
+          "T7": 131.4,
+          "T8": 137.4,
+          "T9": null,
+          "T10": null
+        }
+      },
+      {
+        "plot": "Ô 2",
+        "plantNo": 7,
+        "values": {
+          "T4": 27.5,
+          "T5": 65.2,
+          "T6": 128.2,
+          "T7": 141.0,
+          "T8": 151.0,
+          "T9": null,
+          "T10": null
+        }
+      },
+      {
+        "plot": "Ô 2",
+        "plantNo": 8,
+        "values": {
+          "T4": 27.4,
+          "T5": 59.6,
+          "T6": 123.6,
+          "T7": 135.4,
+          "T8": 144.4,
+          "T9": null,
+          "T10": null
+        }
+      },
+      {
+        "plot": "Ô 2",
+        "plantNo": 9,
+        "values": {
+          "T4": 25.4,
+          "T5": null,
+          "T6": null,
+          "T7": null,
+          "T8": null,
+          "T9": null,
+          "T10": null
+        }
+      },
+      {
+        "plot": "Ô 2",
+        "plantNo": 10,
+        "values": {
+          "T4": 28.0,
+          "T5": 65.2,
+          "T6": 128.2,
+          "T7": 137.0,
+          "T8": 146.0,
+          "T9": 150.0,
+          "T10": null
+        }
+      },
+      {
+        "plot": "Ô 3",
+        "plantNo": 1,
+        "values": {
+          "T4": 29.7,
+          "T5": 64.2,
+          "T6": 127.2,
+          "T7": 139.0,
+          "T8": 146.0,
+          "T9": 152.0,
+          "T10": 154.0
+        }
+      },
+      {
+        "plot": "Ô 3",
+        "plantNo": 2,
+        "values": {
+          "T4": 33.1,
+          "T5": 69.0,
+          "T6": 130.0,
+          "T7": 142.8,
+          "T8": 154.8,
+          "T9": 159.8,
+          "T10": null
+        }
+      },
+      {
+        "plot": "Ô 3",
+        "plantNo": 3,
+        "values": {
+          "T4": 32.7,
+          "T5": 67.6,
+          "T6": 130.6,
+          "T7": 140.4,
+          "T8": 152.4,
+          "T9": 156.4,
+          "T10": 168.4
+        }
+      },
+      {
+        "plot": "Ô 3",
+        "plantNo": 4,
+        "values": {
+          "T4": null,
+          "T5": null,
+          "T6": null,
+          "T7": null,
+          "T8": null,
+          "T9": null,
+          "T10": null
+        }
+      },
+      {
+        "plot": "Ô 3",
+        "plantNo": 5,
+        "values": {
+          "T4": 28.0,
+          "T5": 61.3,
+          "T6": 119.5,
+          "T7": null,
+          "T8": null,
+          "T9": null,
+          "T10": null
+        }
+      },
+      {
+        "plot": "Ô 3",
+        "plantNo": 6,
+        "values": {
+          "T4": 31.9,
+          "T5": 66.6,
+          "T6": 125.6,
+          "T7": 134.4,
+          "T8": 145.4,
+          "T9": 149.4,
+          "T10": 151.4
+        }
+      },
+      {
+        "plot": "Ô 3",
+        "plantNo": 7,
+        "values": {
+          "T4": 33.6,
+          "T5": 70.6,
+          "T6": 133.6,
+          "T7": 142.4,
+          "T8": 150.4,
+          "T9": 156.4,
+          "T10": null
+        }
+      },
+      {
+        "plot": "Ô 3",
+        "plantNo": 8,
+        "values": {
+          "T4": 32.4,
+          "T5": 67.6,
+          "T6": 131.6,
+          "T7": 143.4,
+          "T8": 153.4,
+          "T9": 158.4,
+          "T10": 160.4
+        }
+      },
+      {
+        "plot": "Ô 3",
+        "plantNo": 9,
+        "values": {
+          "T4": 29.6,
+          "T5": 65.7,
+          "T6": 124.8,
+          "T7": null,
+          "T8": null,
+          "T9": null,
+          "T10": null
+        }
+      },
+      {
+        "plot": "Ô 3",
+        "plantNo": 10,
+        "values": {
+          "T4": 33.1,
+          "T5": 68.2,
+          "T6": 130.2,
+          "T7": 143.0,
+          "T8": 155.0,
+          "T9": 160.0,
+          "T10": 161.0
+        }
+      }
+    ],
+    "branchCount": [
+      {
+        "plot": "Ô 1",
+        "plantNo": 1,
+        "values": {
+          "T4": 1.0,
+          "T5": 2.0,
+          "T6": 2.0,
+          "T7": null,
+          "T8": null,
+          "T9": null,
+          "T10": null
+        }
+      },
+      {
+        "plot": "Ô 1",
+        "plantNo": 2,
+        "values": {
+          "T4": 2.0,
+          "T5": 4.0,
+          "T6": 5.0,
+          "T7": 8.0,
+          "T8": 9.0,
+          "T9": null,
+          "T10": null
+        }
+      },
+      {
+        "plot": "Ô 1",
+        "plantNo": 3,
+        "values": {
+          "T4": 2.0,
+          "T5": 3.0,
+          "T6": 4.0,
+          "T7": 6.0,
+          "T8": 7.0,
+          "T9": 7.0,
+          "T10": 7.0
+        }
+      },
+      {
+        "plot": "Ô 1",
+        "plantNo": 4,
+        "values": {
+          "T4": 1.0,
+          "T5": null,
+          "T6": null,
+          "T7": null,
+          "T8": null,
+          "T9": null,
+          "T10": null
+        }
+      },
+      {
+        "plot": "Ô 1",
+        "plantNo": 5,
+        "values": {
+          "T4": 1.0,
+          "T5": 3.0,
+          "T6": 4.0,
+          "T7": 7.0,
+          "T8": 9.0,
+          "T9": null,
+          "T10": null
+        }
+      },
+      {
+        "plot": "Ô 1",
+        "plantNo": 6,
+        "values": {
+          "T4": 1.0,
+          "T5": 2.0,
+          "T6": 2.0,
+          "T7": null,
+          "T8": null,
+          "T9": null,
+          "T10": null
+        }
+      },
+      {
+        "plot": "Ô 1",
+        "plantNo": 7,
+        "values": {
+          "T4": 1.0,
+          "T5": 2.0,
+          "T6": 4.0,
+          "T7": 7.0,
+          "T8": 8.0,
+          "T9": 8.0,
+          "T10": 8.0
+        }
+      },
+      {
+        "plot": "Ô 1",
+        "plantNo": 8,
+        "values": {
+          "T4": 2.0,
+          "T5": 2.0,
+          "T6": 3.0,
+          "T7": null,
+          "T8": null,
+          "T9": null,
+          "T10": null
+        }
+      },
+      {
+        "plot": "Ô 1",
+        "plantNo": 9,
+        "values": {
+          "T4": 1.0,
+          "T5": 4.0,
+          "T6": 5.0,
+          "T7": 8.0,
+          "T8": 9.0,
+          "T9": null,
+          "T10": null
+        }
+      },
+      {
+        "plot": "Ô 1",
+        "plantNo": 10,
+        "values": {
+          "T4": 2.0,
+          "T5": 3.0,
+          "T6": 4.0,
+          "T7": 7.0,
+          "T8": 8.0,
+          "T9": 8.0,
+          "T10": 8.0
+        }
+      },
+      {
+        "plot": "Ô 2",
+        "plantNo": 1,
+        "values": {
+          "T4": 1.0,
+          "T5": 2.0,
+          "T6": 4.0,
+          "T7": 5.0,
+          "T8": 7.0,
+          "T9": null,
+          "T10": null
+        }
+      },
+      {
+        "plot": "Ô 2",
+        "plantNo": 2,
+        "values": {
+          "T4": 2.0,
+          "T5": 3.0,
+          "T6": 4.0,
+          "T7": 7.0,
+          "T8": 8.0,
+          "T9": 8.0,
+          "T10": 8.0
+        }
+      },
+      {
+        "plot": "Ô 2",
+        "plantNo": 3,
+        "values": {
+          "T4": 1.0,
+          "T5": 1.0,
+          "T6": null,
+          "T7": null,
+          "T8": null,
+          "T9": null,
+          "T10": null
+        }
+      },
+      {
+        "plot": "Ô 2",
+        "plantNo": 4,
+        "values": {
+          "T4": 1.0,
+          "T5": null,
+          "T6": null,
+          "T7": null,
+          "T8": null,
+          "T9": null,
+          "T10": null
+        }
+      },
+      {
+        "plot": "Ô 2",
+        "plantNo": 5,
+        "values": {
+          "T4": 2.0,
+          "T5": 3.0,
+          "T6": 4.0,
+          "T7": 7.0,
+          "T8": 8.0,
+          "T9": 8.0,
+          "T10": 8.0
+        }
+      },
+      {
+        "plot": "Ô 2",
+        "plantNo": 6,
+        "values": {
+          "T4": 2.0,
+          "T5": 4.0,
+          "T6": 5.0,
+          "T7": 8.0,
+          "T8": 9.0,
+          "T9": null,
+          "T10": null
+        }
+      },
+      {
+        "plot": "Ô 2",
+        "plantNo": 7,
+        "values": {
+          "T4": 2.0,
+          "T5": 4.0,
+          "T6": 6.0,
+          "T7": 9.0,
+          "T8": 11.0,
+          "T9": null,
+          "T10": null
+        }
+      },
+      {
+        "plot": "Ô 2",
+        "plantNo": 8,
+        "values": {
+          "T4": 0.0,
+          "T5": 1.0,
+          "T6": 2.0,
+          "T7": 5.0,
+          "T8": 6.0,
+          "T9": null,
+          "T10": null
+        }
+      },
+      {
+        "plot": "Ô 2",
+        "plantNo": 9,
+        "values": {
+          "T4": 1.0,
+          "T5": null,
+          "T6": null,
+          "T7": null,
+          "T8": null,
+          "T9": null,
+          "T10": null
+        }
+      },
+      {
+        "plot": "Ô 2",
+        "plantNo": 10,
+        "values": {
+          "T4": 2.0,
+          "T5": 3.0,
+          "T6": 4.0,
+          "T7": 6.0,
+          "T8": 8.0,
+          "T9": 8.0,
+          "T10": null
+        }
+      },
+      {
+        "plot": "Ô 3",
+        "plantNo": 1,
+        "values": {
+          "T4": 2.0,
+          "T5": 4.0,
+          "T6": 6.0,
+          "T7": 9.0,
+          "T8": 11.0,
+          "T9": 11.0,
+          "T10": 11.0
+        }
+      },
+      {
+        "plot": "Ô 3",
+        "plantNo": 2,
+        "values": {
+          "T4": 1.0,
+          "T5": 3.0,
+          "T6": 5.0,
+          "T7": 8.0,
+          "T8": 10.0,
+          "T9": 10.0,
+          "T10": null
+        }
+      },
+      {
+        "plot": "Ô 3",
+        "plantNo": 3,
+        "values": {
+          "T4": 1.0,
+          "T5": 3.0,
+          "T6": 6.0,
+          "T7": 7.0,
+          "T8": 9.0,
+          "T9": 9.0,
+          "T10": 9.0
+        }
+      },
+      {
+        "plot": "Ô 3",
+        "plantNo": 4,
+        "values": {
+          "T4": null,
+          "T5": null,
+          "T6": null,
+          "T7": null,
+          "T8": null,
+          "T9": null,
+          "T10": null
+        }
+      },
+      {
+        "plot": "Ô 3",
+        "plantNo": 5,
+        "values": {
+          "T4": 2.0,
+          "T5": 3.0,
+          "T6": 3.0,
+          "T7": null,
+          "T8": null,
+          "T9": null,
+          "T10": null
+        }
+      },
+      {
+        "plot": "Ô 3",
+        "plantNo": 6,
+        "values": {
+          "T4": 2.0,
+          "T5": 3.0,
+          "T6": 4.0,
+          "T7": 6.0,
+          "T8": 7.0,
+          "T9": 7.0,
+          "T10": 7.0
+        }
+      },
+      {
+        "plot": "Ô 3",
+        "plantNo": 7,
+        "values": {
+          "T4": 1.0,
+          "T5": 2.0,
+          "T6": 4.0,
+          "T7": 6.0,
+          "T8": 8.0,
+          "T9": null,
+          "T10": null
+        }
+      },
+      {
+        "plot": "Ô 3",
+        "plantNo": 8,
+        "values": {
+          "T4": 2.0,
+          "T5": 3.0,
+          "T6": 5.0,
+          "T7": 7.0,
+          "T8": 9.0,
+          "T9": 9.0,
+          "T10": 9.0
+        }
+      },
+      {
+        "plot": "Ô 3",
+        "plantNo": 9,
+        "values": {
+          "T4": 2.0,
+          "T5": 3.0,
+          "T6": 3.0,
+          "T7": null,
+          "T8": null,
+          "T9": null,
+          "T10": null
+        }
+      },
+      {
+        "plot": "Ô 3",
+        "plantNo": 10,
+        "values": {
+          "T4": 2.0,
+          "T5": 3.0,
+          "T6": 5.0,
+          "T7": 8.0,
+          "T8": 10.0,
+          "T9": 10.0,
+          "T10": 10.0
+        }
+      }
+    ],
+    "stemDiameterCm": [
+      {
+        "plot": "Ô 1",
+        "plantNo": 1,
+        "values": {
+          "T4": 0.15,
+          "T5": 0.19,
+          "T6": 0.2,
+          "T7": null,
+          "T8": null,
+          "T9": null,
+          "T10": null
+        }
+      },
+      {
+        "plot": "Ô 1",
+        "plantNo": 2,
+        "values": {
+          "T4": 0.19,
+          "T5": 0.22,
+          "T6": 0.26,
+          "T7": 0.26,
+          "T8": 0.28,
+          "T9": null,
+          "T10": null
+        }
+      },
+      {
+        "plot": "Ô 1",
+        "plantNo": 3,
+        "values": {
+          "T4": 0.19,
+          "T5": 0.22,
+          "T6": 0.27,
+          "T7": 0.27,
+          "T8": 0.29,
+          "T9": 0.3,
+          "T10": 0.3
+        }
+      },
+      {
+        "plot": "Ô 1",
+        "plantNo": 4,
+        "values": {
+          "T4": 0.18,
+          "T5": null,
+          "T6": null,
+          "T7": null,
+          "T8": null,
+          "T9": null,
+          "T10": null
+        }
+      },
+      {
+        "plot": "Ô 1",
+        "plantNo": 5,
+        "values": {
+          "T4": 0.18,
+          "T5": 0.21,
+          "T6": 0.24,
+          "T7": 0.23,
+          "T8": 0.25,
+          "T9": null,
+          "T10": null
+        }
+      },
+      {
+        "plot": "Ô 1",
+        "plantNo": 6,
+        "values": {
+          "T4": 0.17,
+          "T5": 0.2,
+          "T6": 0.21,
+          "T7": null,
+          "T8": null,
+          "T9": null,
+          "T10": null
+        }
+      },
+      {
+        "plot": "Ô 1",
+        "plantNo": 7,
+        "values": {
+          "T4": 0.23,
+          "T5": 0.25,
+          "T6": 0.3,
+          "T7": 0.29,
+          "T8": 0.31,
+          "T9": 0.31,
+          "T10": 0.31
+        }
+      },
+      {
+        "plot": "Ô 1",
+        "plantNo": 8,
+        "values": {
+          "T4": 0.16,
+          "T5": 0.18,
+          "T6": 0.22,
+          "T7": null,
+          "T8": null,
+          "T9": null,
+          "T10": null
+        }
+      },
+      {
+        "plot": "Ô 1",
+        "plantNo": 9,
+        "values": {
+          "T4": 0.21,
+          "T5": 0.26,
+          "T6": 0.31,
+          "T7": 0.3,
+          "T8": 0.33,
+          "T9": null,
+          "T10": null
+        }
+      },
+      {
+        "plot": "Ô 1",
+        "plantNo": 10,
+        "values": {
+          "T4": 0.18,
+          "T5": 0.21,
+          "T6": 0.25,
+          "T7": 0.25,
+          "T8": 0.27,
+          "T9": 0.28,
+          "T10": 0.28
+        }
+      },
+      {
+        "plot": "Ô 2",
+        "plantNo": 1,
+        "values": {
+          "T4": 0.23,
+          "T5": 0.28,
+          "T6": 0.31,
+          "T7": 0.3,
+          "T8": 0.32,
+          "T9": null,
+          "T10": null
+        }
+      },
+      {
+        "plot": "Ô 2",
+        "plantNo": 2,
+        "values": {
+          "T4": 0.23,
+          "T5": 0.27,
+          "T6": 0.32,
+          "T7": 0.31,
+          "T8": 0.33,
+          "T9": 0.34,
+          "T10": 0.34
+        }
+      },
+      {
+        "plot": "Ô 2",
+        "plantNo": 3,
+        "values": {
+          "T4": 0.22,
+          "T5": 0.24,
+          "T6": null,
+          "T7": null,
+          "T8": null,
+          "T9": null,
+          "T10": null
+        }
+      },
+      {
+        "plot": "Ô 2",
+        "plantNo": 4,
+        "values": {
+          "T4": 0.21,
+          "T5": null,
+          "T6": null,
+          "T7": null,
+          "T8": null,
+          "T9": null,
+          "T10": null
+        }
+      },
+      {
+        "plot": "Ô 2",
+        "plantNo": 5,
+        "values": {
+          "T4": 0.2,
+          "T5": 0.22,
+          "T6": 0.26,
+          "T7": 0.26,
+          "T8": 0.28,
+          "T9": 0.3,
+          "T10": 0.3
+        }
+      },
+      {
+        "plot": "Ô 2",
+        "plantNo": 6,
+        "values": {
+          "T4": 0.21,
+          "T5": 0.26,
+          "T6": 0.31,
+          "T7": 0.31,
+          "T8": 0.33,
+          "T9": null,
+          "T10": null
+        }
+      },
+      {
+        "plot": "Ô 2",
+        "plantNo": 7,
+        "values": {
+          "T4": 0.22,
+          "T5": 0.27,
+          "T6": 0.31,
+          "T7": 0.3,
+          "T8": 0.32,
+          "T9": null,
+          "T10": null
+        }
+      },
+      {
+        "plot": "Ô 2",
+        "plantNo": 8,
+        "values": {
+          "T4": 0.23,
+          "T5": 0.25,
+          "T6": 0.3,
+          "T7": 0.3,
+          "T8": 0.32,
+          "T9": null,
+          "T10": null
+        }
+      },
+      {
+        "plot": "Ô 2",
+        "plantNo": 9,
+        "values": {
+          "T4": 0.2,
+          "T5": null,
+          "T6": null,
+          "T7": null,
+          "T8": null,
+          "T9": null,
+          "T10": null
+        }
+      },
+      {
+        "plot": "Ô 2",
+        "plantNo": 10,
+        "values": {
+          "T4": 0.19,
+          "T5": 0.21,
+          "T6": 0.26,
+          "T7": 0.26,
+          "T8": 0.28,
+          "T9": 0.28,
+          "T10": null
+        }
+      },
+      {
+        "plot": "Ô 3",
+        "plantNo": 1,
+        "values": {
+          "T4": 0.24,
+          "T5": 0.27,
+          "T6": 0.32,
+          "T7": 0.31,
+          "T8": 0.33,
+          "T9": 0.34,
+          "T10": 0.34
+        }
+      },
+      {
+        "plot": "Ô 3",
+        "plantNo": 2,
+        "values": {
+          "T4": 0.28,
+          "T5": 0.3,
+          "T6": 0.35,
+          "T7": 0.34,
+          "T8": 0.36,
+          "T9": 0.37,
+          "T10": null
+        }
+      },
+      {
+        "plot": "Ô 3",
+        "plantNo": 3,
+        "values": {
+          "T4": 0.21,
+          "T5": 0.23,
+          "T6": 0.28,
+          "T7": 0.28,
+          "T8": 0.29,
+          "T9": 0.3,
+          "T10": 0.3
+        }
+      },
+      {
+        "plot": "Ô 3",
+        "plantNo": 4,
+        "values": {
+          "T4": null,
+          "T5": null,
+          "T6": null,
+          "T7": null,
+          "T8": null,
+          "T9": null,
+          "T10": null
+        }
+      },
+      {
+        "plot": "Ô 3",
+        "plantNo": 5,
+        "values": {
+          "T4": 0.23,
+          "T5": 0.25,
+          "T6": 0.26,
+          "T7": null,
+          "T8": null,
+          "T9": null,
+          "T10": null
+        }
+      },
+      {
+        "plot": "Ô 3",
+        "plantNo": 6,
+        "values": {
+          "T4": 0.25,
+          "T5": 0.27,
+          "T6": 0.32,
+          "T7": 0.31,
+          "T8": 0.33,
+          "T9": 0.34,
+          "T10": 0.34
+        }
+      },
+      {
+        "plot": "Ô 3",
+        "plantNo": 7,
+        "values": {
+          "T4": 0.24,
+          "T5": 0.29,
+          "T6": 0.34,
+          "T7": 0.34,
+          "T8": 0.36,
+          "T9": null,
+          "T10": null
+        }
+      },
+      {
+        "plot": "Ô 3",
+        "plantNo": 8,
+        "values": {
+          "T4": 0.3,
+          "T5": 0.35,
+          "T6": 0.4,
+          "T7": 0.39,
+          "T8": 0.41,
+          "T9": 0.42,
+          "T10": 0.42
+        }
+      },
+      {
+        "plot": "Ô 3",
+        "plantNo": 9,
+        "values": {
+          "T4": 0.28,
+          "T5": 0.32,
+          "T6": 0.34,
+          "T7": null,
+          "T8": null,
+          "T9": null,
+          "T10": null
+        }
+      },
+      {
+        "plot": "Ô 3",
+        "plantNo": 10,
+        "values": {
+          "T4": 0.26,
+          "T5": 0.3,
+          "T6": 0.33,
+          "T7": 0.33,
+          "T8": 0.34,
+          "T9": 0.35,
+          "T10": 0.36
+        }
+      }
+    ]
+  },
+  "thatDiep": {
+    "areaM2": 150,
+    "survival": [
+      {
+        "plot": "Ô 1",
+        "initialCount": 40,
+        "months": {
+          "T4": 40,
+          "T5": 39,
+          "T6": 39,
+          "T7": 38,
+          "T8": 35,
+          "T9": 35,
+          "T10": 34
+        }
+      },
+      {
+        "plot": "Ô 2",
+        "initialCount": 40,
+        "months": {
+          "T4": 40,
+          "T5": 39,
+          "T6": 39,
+          "T7": 38,
+          "T8": 36,
+          "T9": 35,
+          "T10": 35
+        }
+      },
+      {
+        "plot": "Ô 3",
+        "initialCount": 40,
+        "months": {
+          "T4": 40,
+          "T5": 40,
+          "T6": 40,
+          "T7": 39,
+          "T8": 39,
+          "T9": 38,
+          "T10": 36
+        }
+      }
+    ],
+    "plantHeightCm": [
+      {
+        "plot": "Ô 1",
+        "plantNo": 1,
+        "values": {
+          "T4": 10.2,
+          "T5": 16.3,
+          "T6": 22.5,
+          "T7": 28.2,
+          "T8": 38.2,
+          "T9": null,
+          "T10": null
+        }
+      },
+      {
+        "plot": "Ô 1",
+        "plantNo": 2,
+        "values": {
+          "T4": 9.0,
+          "T5": 12.6,
+          "T6": null,
+          "T7": null,
+          "T8": null,
+          "T9": null,
+          "T10": null
+        }
+      },
+      {
+        "plot": "Ô 1",
+        "plantNo": 3,
+        "values": {
+          "T4": 10.5,
+          "T5": 16.0,
+          "T6": 22.6,
+          "T7": 35.3,
+          "T8": 45.3,
+          "T9": 47.3,
+          "T10": null
+        }
+      },
+      {
+        "plot": "Ô 1",
+        "plantNo": 4,
+        "values": {
+          "T4": 10.0,
+          "T5": null,
+          "T6": null,
+          "T7": null,
+          "T8": null,
+          "T9": null,
+          "T10": null
+        }
+      },
+      {
+        "plot": "Ô 1",
+        "plantNo": 5,
+        "values": {
+          "T4": 11.1,
+          "T5": 17.3,
+          "T6": 23.4,
+          "T7": 29.1,
+          "T8": 39.1,
+          "T9": 41.1,
+          "T10": 43.1
+        }
+      },
+      {
+        "plot": "Ô 1",
+        "plantNo": 6,
+        "values": {
+          "T4": 11.3,
+          "T5": 16.7,
+          "T6": 24.6,
+          "T7": null,
+          "T8": null,
+          "T9": null,
+          "T10": null
+        }
+      },
+      {
+        "plot": "Ô 1",
+        "plantNo": 7,
+        "values": {
+          "T4": 10.8,
+          "T5": 16.4,
+          "T6": 23.3,
+          "T7": 36.0,
+          "T8": 47.0,
+          "T9": 49.0,
+          "T10": 50.0
+        }
+      },
+      {
+        "plot": "Ô 1",
+        "plantNo": 8,
+        "values": {
+          "T4": 11.0,
+          "T5": 17.5,
+          "T6": 23.7,
+          "T7": 31.4,
+          "T8": 43.4,
+          "T9": null,
+          "T10": null
+        }
+      },
+      {
+        "plot": "Ô 1",
+        "plantNo": 9,
+        "values": {
+          "T4": 12.0,
+          "T5": 17.9,
+          "T6": 24.0,
+          "T7": 33.7,
+          "T8": 43.7,
+          "T9": null,
+          "T10": null
+        }
+      },
+      {
+        "plot": "Ô 1",
+        "plantNo": 10,
+        "values": {
+          "T4": 10.1,
+          "T5": 16.7,
+          "T6": 23.7,
+          "T7": 34.4,
+          "T8": 44.4,
+          "T9": 46.4,
+          "T10": 47.4
+        }
+      },
+      {
+        "plot": "Ô 2",
+        "plantNo": 1,
+        "values": {
+          "T4": 8.1,
+          "T5": 14.5,
+          "T6": 21.5,
+          "T7": 33.2,
+          "T8": 40.2,
+          "T9": 42.2,
+          "T10": null
+        }
+      },
+      {
+        "plot": "Ô 2",
+        "plantNo": 2,
+        "values": {
+          "T4": 7.7,
+          "T5": 14.1,
+          "T6": 20.7,
+          "T7": 29.4,
+          "T8": 36.4,
+          "T9": 38.4,
+          "T10": 39.4
+        }
+      },
+      {
+        "plot": "Ô 2",
+        "plantNo": 3,
+        "values": {
+          "T4": 8.2,
+          "T5": 13.5,
+          "T6": 20.3,
+          "T7": 28.0,
+          "T8": 38.0,
+          "T9": 40.0,
+          "T10": 41.0
+        }
+      },
+      {
+        "plot": "Ô 2",
+        "plantNo": 4,
+        "values": {
+          "T4": null,
+          "T5": null,
+          "T6": null,
+          "T7": null,
+          "T8": null,
+          "T9": null,
+          "T10": null
+        }
+      },
+      {
+        "plot": "Ô 2",
+        "plantNo": 5,
+        "values": {
+          "T4": 7.9,
+          "T5": 13.1,
+          "T6": 19.0,
+          "T7": 29.7,
+          "T8": 39.7,
+          "T9": 41.7,
+          "T10": 43.7
+        }
+      },
+      {
+        "plot": "Ô 2",
+        "plantNo": 6,
+        "values": {
+          "T4": 9.4,
+          "T5": 13.9,
+          "T6": 15.5,
+          "T7": null,
+          "T8": null,
+          "T9": null,
+          "T10": null
+        }
+      },
+      {
+        "plot": "Ô 2",
+        "plantNo": 7,
+        "values": {
+          "T4": 9.1,
+          "T5": 15.7,
+          "T6": 22.5,
+          "T7": 30.2,
+          "T8": 40.2,
+          "T9": 42.2,
+          "T10": 43.2
+        }
+      },
+      {
+        "plot": "Ô 2",
+        "plantNo": 8,
+        "values": {
+          "T4": 8.4,
+          "T5": 14.5,
+          "T6": 21.5,
+          "T7": 27.2,
+          "T8": 36.2,
+          "T9": null,
+          "T10": null
+        }
+      },
+      {
+        "plot": "Ô 2",
+        "plantNo": 9,
+        "values": {
+          "T4": 7.8,
+          "T5": 13.1,
+          "T6": 18.9,
+          "T7": 27.6,
+          "T8": 37.6,
+          "T9": 39.6,
+          "T10": null
+        }
+      },
+      {
+        "plot": "Ô 2",
+        "plantNo": 10,
+        "values": {
+          "T4": 9.6,
+          "T5": 15.3,
+          "T6": 21.7,
+          "T7": 30.4,
+          "T8": 36.4,
+          "T9": 38.4,
+          "T10": 39.4
+        }
+      },
+      {
+        "plot": "Ô 3",
+        "plantNo": 1,
+        "values": {
+          "T4": 8.4,
+          "T5": 8.9,
+          "T6": null,
+          "T7": null,
+          "T8": null,
+          "T9": null,
+          "T10": null
+        }
+      },
+      {
+        "plot": "Ô 3",
+        "plantNo": 2,
+        "values": {
+          "T4": 9.9,
+          "T5": 16.2,
+          "T6": 22.7,
+          "T7": 29.4,
+          "T8": 41.4,
+          "T9": 44.4,
+          "T10": 46.4
+        }
+      },
+      {
+        "plot": "Ô 3",
+        "plantNo": 3,
+        "values": {
+          "T4": 10.0,
+          "T5": 16.3,
+          "T6": 22.2,
+          "T7": 32.9,
+          "T8": 39.9,
+          "T9": 42.9,
+          "T10": 43.9
+        }
+      },
+      {
+        "plot": "Ô 3",
+        "plantNo": 4,
+        "values": {
+          "T4": 8.7,
+          "T5": null,
+          "T6": null,
+          "T7": null,
+          "T8": null,
+          "T9": null,
+          "T10": null
+        }
+      },
+      {
+        "plot": "Ô 3",
+        "plantNo": 5,
+        "values": {
+          "T4": 9.5,
+          "T5": 15.3,
+          "T6": 21.9,
+          "T7": 29.6,
+          "T8": 35.6,
+          "T9": 38.6,
+          "T10": 39.6
+        }
+      },
+      {
+        "plot": "Ô 3",
+        "plantNo": 6,
+        "values": {
+          "T4": 10.8,
+          "T5": 16.7,
+          "T6": 23.6,
+          "T7": 30.3,
+          "T8": 38.3,
+          "T9": null,
+          "T10": null
+        }
+      },
+      {
+        "plot": "Ô 3",
+        "plantNo": 7,
+        "values": {
+          "T4": 9.8,
+          "T5": 15.8,
+          "T6": 21.9,
+          "T7": 29.6,
+          "T8": 37.6,
+          "T9": 40.6,
+          "T10": null
+        }
+      },
+      {
+        "plot": "Ô 3",
+        "plantNo": 8,
+        "values": {
+          "T4": 10.1,
+          "T5": 16.3,
+          "T6": 22.6,
+          "T7": 33.3,
+          "T8": 44.3,
+          "T9": 47.3,
+          "T10": 48.3
+        }
+      },
+      {
+        "plot": "Ô 3",
+        "plantNo": 9,
+        "values": {
+          "T4": 9.1,
+          "T5": 17.0,
+          "T6": null,
+          "T7": null,
+          "T8": null,
+          "T9": null,
+          "T10": null
+        }
+      },
+      {
+        "plot": "Ô 3",
+        "plantNo": 10,
+        "values": {
+          "T4": 9.2,
+          "T5": 15.0,
+          "T6": 21.6,
+          "T7": 32.3,
+          "T8": 43.3,
+          "T9": 46.3,
+          "T10": 47.3
+        }
+      }
+    ],
+    "stemDiameterCm": [
+      {
+        "plot": "Ô 1",
+        "plantNo": 1,
+        "values": {
+          "T4": 0.37,
+          "T5": 0.47,
+          "T6": 0.55,
+          "T7": 0.61,
+          "T8": 0.68,
+          "T9": null,
+          "T10": null
+        }
+      },
+      {
+        "plot": "Ô 1",
+        "plantNo": 2,
+        "values": {
+          "T4": 0.26,
+          "T5": 0.34,
+          "T6": null,
+          "T7": null,
+          "T8": null,
+          "T9": null,
+          "T10": null
+        }
+      },
+      {
+        "plot": "Ô 1",
+        "plantNo": 3,
+        "values": {
+          "T4": 0.33,
+          "T5": 0.42,
+          "T6": 0.52,
+          "T7": 0.56,
+          "T8": 0.6,
+          "T9": 0.61,
+          "T10": null
+        }
+      },
+      {
+        "plot": "Ô 1",
+        "plantNo": 4,
+        "values": {
+          "T4": 0.22,
+          "T5": null,
+          "T6": null,
+          "T7": null,
+          "T8": null,
+          "T9": null,
+          "T10": null
+        }
+      },
+      {
+        "plot": "Ô 1",
+        "plantNo": 5,
+        "values": {
+          "T4": 0.35,
+          "T5": 0.46,
+          "T6": 0.56,
+          "T7": 0.59,
+          "T8": 0.64,
+          "T9": 0.65,
+          "T10": 0.65
+        }
+      },
+      {
+        "plot": "Ô 1",
+        "plantNo": 6,
+        "values": {
+          "T4": 0.42,
+          "T5": 0.47,
+          "T6": 0.53,
+          "T7": null,
+          "T8": null,
+          "T9": null,
+          "T10": null
+        }
+      },
+      {
+        "plot": "Ô 1",
+        "plantNo": 7,
+        "values": {
+          "T4": 0.33,
+          "T5": 0.43,
+          "T6": 0.53,
+          "T7": 0.59,
+          "T8": 0.65,
+          "T9": 0.66,
+          "T10": 0.66
+        }
+      },
+      {
+        "plot": "Ô 1",
+        "plantNo": 8,
+        "values": {
+          "T4": 0.32,
+          "T5": 0.42,
+          "T6": 0.54,
+          "T7": 0.57,
+          "T8": 0.63,
+          "T9": null,
+          "T10": null
+        }
+      },
+      {
+        "plot": "Ô 1",
+        "plantNo": 9,
+        "values": {
+          "T4": 0.4,
+          "T5": 0.49,
+          "T6": 0.59,
+          "T7": 0.64,
+          "T8": 0.68,
+          "T9": null,
+          "T10": null
+        }
+      },
+      {
+        "plot": "Ô 1",
+        "plantNo": 10,
+        "values": {
+          "T4": 0.39,
+          "T5": 0.48,
+          "T6": 0.56,
+          "T7": 0.61,
+          "T8": 0.66,
+          "T9": 0.67,
+          "T10": 0.67
+        }
+      },
+      {
+        "plot": "Ô 2",
+        "plantNo": 1,
+        "values": {
+          "T4": 0.23,
+          "T5": 0.34,
+          "T6": 0.41,
+          "T7": 0.49,
+          "T8": 0.54,
+          "T9": 0.55,
+          "T10": null
+        }
+      },
+      {
+        "plot": "Ô 2",
+        "plantNo": 2,
+        "values": {
+          "T4": 0.26,
+          "T5": 0.35,
+          "T6": 0.45,
+          "T7": 0.49,
+          "T8": 0.53,
+          "T9": 0.54,
+          "T10": 0.55
+        }
+      },
+      {
+        "plot": "Ô 2",
+        "plantNo": 3,
+        "values": {
+          "T4": 0.35,
+          "T5": 0.44,
+          "T6": 0.51,
+          "T7": 0.57,
+          "T8": 0.63,
+          "T9": 0.64,
+          "T10": 0.64
+        }
+      },
+      {
+        "plot": "Ô 2",
+        "plantNo": 4,
+        "values": {
+          "T4": null,
+          "T5": null,
+          "T6": null,
+          "T7": null,
+          "T8": null,
+          "T9": null,
+          "T10": null
+        }
+      },
+      {
+        "plot": "Ô 2",
+        "plantNo": 5,
+        "values": {
+          "T4": 0.34,
+          "T5": 0.43,
+          "T6": 0.52,
+          "T7": 0.58,
+          "T8": 0.62,
+          "T9": 0.63,
+          "T10": 0.63
+        }
+      },
+      {
+        "plot": "Ô 2",
+        "plantNo": 6,
+        "values": {
+          "T4": 0.35,
+          "T5": 0.37,
+          "T6": 0.37,
+          "T7": null,
+          "T8": null,
+          "T9": null,
+          "T10": null
+        }
+      },
+      {
+        "plot": "Ô 2",
+        "plantNo": 7,
+        "values": {
+          "T4": 0.29,
+          "T5": 0.39,
+          "T6": 0.5,
+          "T7": 0.55,
+          "T8": 0.61,
+          "T9": 0.62,
+          "T10": 0.62
+        }
+      },
+      {
+        "plot": "Ô 2",
+        "plantNo": 8,
+        "values": {
+          "T4": 0.33,
+          "T5": 0.44,
+          "T6": 0.54,
+          "T7": 0.58,
+          "T8": 0.65,
+          "T9": null,
+          "T10": null
+        }
+      },
+      {
+        "plot": "Ô 2",
+        "plantNo": 9,
+        "values": {
+          "T4": 0.3,
+          "T5": 0.4,
+          "T6": 0.51,
+          "T7": 0.55,
+          "T8": 0.6,
+          "T9": 0.61,
+          "T10": null
+        }
+      },
+      {
+        "plot": "Ô 2",
+        "plantNo": 10,
+        "values": {
+          "T4": 0.3,
+          "T5": 0.41,
+          "T6": 0.53,
+          "T7": 0.57,
+          "T8": 0.63,
+          "T9": 0.64,
+          "T10": 0.66
+        }
+      },
+      {
+        "plot": "Ô 3",
+        "plantNo": 1,
+        "values": {
+          "T4": 0.27,
+          "T5": 0.27,
+          "T6": null,
+          "T7": null,
+          "T8": null,
+          "T9": null,
+          "T10": null
+        }
+      },
+      {
+        "plot": "Ô 3",
+        "plantNo": 2,
+        "values": {
+          "T4": 0.29,
+          "T5": 0.38,
+          "T6": 0.47,
+          "T7": 0.5,
+          "T8": 0.55,
+          "T9": 0.56,
+          "T10": 0.56
+        }
+      },
+      {
+        "plot": "Ô 3",
+        "plantNo": 3,
+        "values": {
+          "T4": 0.36,
+          "T5": 0.45,
+          "T6": 0.55,
+          "T7": 0.61,
+          "T8": 0.68,
+          "T9": 0.69,
+          "T10": 0.69
+        }
+      },
+      {
+        "plot": "Ô 3",
+        "plantNo": 4,
+        "values": {
+          "T4": 0.25,
+          "T5": null,
+          "T6": null,
+          "T7": null,
+          "T8": null,
+          "T9": null,
+          "T10": null
+        }
+      },
+      {
+        "plot": "Ô 3",
+        "plantNo": 5,
+        "values": {
+          "T4": 0.29,
+          "T5": 0.4,
+          "T6": 0.5,
+          "T7": 0.55,
+          "T8": 0.59,
+          "T9": 0.6,
+          "T10": 0.6
+        }
+      },
+      {
+        "plot": "Ô 3",
+        "plantNo": 6,
+        "values": {
+          "T4": 0.32,
+          "T5": 0.4,
+          "T6": 0.51,
+          "T7": 0.59,
+          "T8": 0.66,
+          "T9": null,
+          "T10": null
+        }
+      },
+      {
+        "plot": "Ô 3",
+        "plantNo": 7,
+        "values": {
+          "T4": 0.38,
+          "T5": 0.49,
+          "T6": 0.59,
+          "T7": 0.67,
+          "T8": 0.71,
+          "T9": 0.72,
+          "T10": null
+        }
+      },
+      {
+        "plot": "Ô 3",
+        "plantNo": 8,
+        "values": {
+          "T4": 0.36,
+          "T5": 0.45,
+          "T6": 0.54,
+          "T7": 0.62,
+          "T8": 0.68,
+          "T9": 0.69,
+          "T10": 0.7
+        }
+      },
+      {
+        "plot": "Ô 3",
+        "plantNo": 9,
+        "values": {
+          "T4": 0.38,
+          "T5": 0.47,
+          "T6": null,
+          "T7": null,
+          "T8": null,
+          "T9": null,
+          "T10": null
+        }
+      },
+      {
+        "plot": "Ô 3",
+        "plantNo": 10,
+        "values": {
+          "T4": 0.28,
+          "T5": 0.39,
+          "T6": 0.51,
+          "T7": 0.57,
+          "T8": 0.63,
+          "T9": 0.64,
+          "T10": 0.64
+        }
+      }
+    ],
+    "leafLengthCm": [
+      {
+        "plot": "Ô 1",
+        "plantNo": 1,
+        "values": {
+          "T4": 5.7,
+          "T5": 7.6,
+          "T6": 9.6,
+          "T7": 10.2,
+          "T8": 11.3,
+          "T9": null,
+          "T10": null
+        }
+      },
+      {
+        "plot": "Ô 1",
+        "plantNo": 2,
+        "values": {
+          "T4": 6.0,
+          "T5": 8.1,
+          "T6": null,
+          "T7": null,
+          "T8": null,
+          "T9": null,
+          "T10": null
+        }
+      },
+      {
+        "plot": "Ô 1",
+        "plantNo": 3,
+        "values": {
+          "T4": 6.6,
+          "T5": 7.7,
+          "T6": 9.4,
+          "T7": 10.7,
+          "T8": 11.5,
+          "T9": 11.6,
+          "T10": null
+        }
+      },
+      {
+        "plot": "Ô 1",
+        "plantNo": 4,
+        "values": {
+          "T4": 5.7,
+          "T5": null,
+          "T6": null,
+          "T7": null,
+          "T8": null,
+          "T9": null,
+          "T10": null
+        }
+      },
+      {
+        "plot": "Ô 1",
+        "plantNo": 5,
+        "values": {
+          "T4": 5.9,
+          "T5": 7.5,
+          "T6": 9.9,
+          "T7": 10.6,
+          "T8": 11.6,
+          "T9": 11.7,
+          "T10": 11.7
+        }
+      },
+      {
+        "plot": "Ô 1",
+        "plantNo": 6,
+        "values": {
+          "T4": 6.6,
+          "T5": 8.0,
+          "T6": 8.4,
+          "T7": null,
+          "T8": null,
+          "T9": null,
+          "T10": null
+        }
+      },
+      {
+        "plot": "Ô 1",
+        "plantNo": 7,
+        "values": {
+          "T4": 6.3,
+          "T5": 8.5,
+          "T6": 10.2,
+          "T7": 11.5,
+          "T8": 12.7,
+          "T9": 12.8,
+          "T10": 12.8
+        }
+      },
+      {
+        "plot": "Ô 1",
+        "plantNo": 8,
+        "values": {
+          "T4": 6.3,
+          "T5": 7.7,
+          "T6": 10.2,
+          "T7": 10.8,
+          "T8": 12.0,
+          "T9": null,
+          "T10": null
+        }
+      },
+      {
+        "plot": "Ô 1",
+        "plantNo": 9,
+        "values": {
+          "T4": 6.3,
+          "T5": 7.8,
+          "T6": 9.5,
+          "T7": 10.8,
+          "T8": 12.2,
+          "T9": null,
+          "T10": null
+        }
+      },
+      {
+        "plot": "Ô 1",
+        "plantNo": 10,
+        "values": {
+          "T4": 6.8,
+          "T5": 7.9,
+          "T6": 9.5,
+          "T7": 10.2,
+          "T8": 11.5,
+          "T9": 11.6,
+          "T10": 11.6
+        }
+      },
+      {
+        "plot": "Ô 2",
+        "plantNo": 1,
+        "values": {
+          "T4": 5.0,
+          "T5": 6.4,
+          "T6": 8.4,
+          "T7": 9.2,
+          "T8": 10.4,
+          "T9": 10.5,
+          "T10": null
+        }
+      },
+      {
+        "plot": "Ô 2",
+        "plantNo": 2,
+        "values": {
+          "T4": 4.6,
+          "T5": 6.1,
+          "T6": 7.7,
+          "T7": 9.0,
+          "T8": 9.8,
+          "T9": 9.9,
+          "T10": 9.9
+        }
+      },
+      {
+        "plot": "Ô 2",
+        "plantNo": 3,
+        "values": {
+          "T4": 4.3,
+          "T5": 6.6,
+          "T6": 9.1,
+          "T7": 10.2,
+          "T8": 11.0,
+          "T9": 11.1,
+          "T10": 11.1
+        }
+      },
+      {
+        "plot": "Ô 2",
+        "plantNo": 4,
+        "values": {
+          "T4": null,
+          "T5": null,
+          "T6": null,
+          "T7": null,
+          "T8": null,
+          "T9": null,
+          "T10": null
+        }
+      },
+      {
+        "plot": "Ô 2",
+        "plantNo": 5,
+        "values": {
+          "T4": 4.5,
+          "T5": 6.5,
+          "T6": 8.6,
+          "T7": 9.8,
+          "T8": 10.8,
+          "T9": 10.9,
+          "T10": 10.9
+        }
+      },
+      {
+        "plot": "Ô 2",
+        "plantNo": 6,
+        "values": {
+          "T4": 4.7,
+          "T5": 4.9,
+          "T6": 5.2,
+          "T7": null,
+          "T8": null,
+          "T9": null,
+          "T10": null
+        }
+      },
+      {
+        "plot": "Ô 2",
+        "plantNo": 7,
+        "values": {
+          "T4": 4.2,
+          "T5": 5.7,
+          "T6": 7.9,
+          "T7": 8.6,
+          "T8": 9.9,
+          "T9": 10.0,
+          "T10": 10.0
+        }
+      },
+      {
+        "plot": "Ô 2",
+        "plantNo": 8,
+        "values": {
+          "T4": 5.0,
+          "T5": 6.3,
+          "T6": 8.8,
+          "T7": 9.9,
+          "T8": 11.1,
+          "T9": null,
+          "T10": null
+        }
+      },
+      {
+        "plot": "Ô 2",
+        "plantNo": 9,
+        "values": {
+          "T4": 4.9,
+          "T5": 6.7,
+          "T6": 9.2,
+          "T7": 9.8,
+          "T8": 10.6,
+          "T9": 10.7,
+          "T10": null
+        }
+      },
+      {
+        "plot": "Ô 2",
+        "plantNo": 10,
+        "values": {
+          "T4": 4.5,
+          "T5": 6.0,
+          "T6": 7.9,
+          "T7": 8.6,
+          "T8": 9.4,
+          "T9": 9.5,
+          "T10": 9.5
+        }
+      },
+      {
+        "plot": "Ô 3",
+        "plantNo": 1,
+        "values": {
+          "T4": 4.4,
+          "T5": 4.5,
+          "T6": null,
+          "T7": null,
+          "T8": null,
+          "T9": null,
+          "T10": null
+        }
+      },
+      {
+        "plot": "Ô 3",
+        "plantNo": 2,
+        "values": {
+          "T4": 6.0,
+          "T5": 7.4,
+          "T6": 9.7,
+          "T7": 10.6,
+          "T8": 11.5,
+          "T9": 11.6,
+          "T10": 11.6
+        }
+      },
+      {
+        "plot": "Ô 3",
+        "plantNo": 3,
+        "values": {
+          "T4": 5.3,
+          "T5": 6.6,
+          "T6": 9.0,
+          "T7": 9.6,
+          "T8": 11.0,
+          "T9": 11.1,
+          "T10": 11.1
+        }
+      },
+      {
+        "plot": "Ô 3",
+        "plantNo": 4,
+        "values": {
+          "T4": 5.5,
+          "T5": null,
+          "T6": null,
+          "T7": null,
+          "T8": null,
+          "T9": null,
+          "T10": null
+        }
+      },
+      {
+        "plot": "Ô 3",
+        "plantNo": 5,
+        "values": {
+          "T4": 5.8,
+          "T5": 7.5,
+          "T6": 9.4,
+          "T7": 10.3,
+          "T8": 11.1,
+          "T9": 11.2,
+          "T10": 11.2
+        }
+      },
+      {
+        "plot": "Ô 3",
+        "plantNo": 6,
+        "values": {
+          "T4": 6.1,
+          "T5": 7.3,
+          "T6": 9.6,
+          "T7": 10.7,
+          "T8": 11.5,
+          "T9": null,
+          "T10": null
+        }
+      },
+      {
+        "plot": "Ô 3",
+        "plantNo": 7,
+        "values": {
+          "T4": 5.8,
+          "T5": 7.0,
+          "T6": 9.4,
+          "T7": 10.4,
+          "T8": 11.7,
+          "T9": 11.8,
+          "T10": null
+        }
+      },
+      {
+        "plot": "Ô 3",
+        "plantNo": 8,
+        "values": {
+          "T4": 5.3,
+          "T5": 6.6,
+          "T6": 8.1,
+          "T7": 8.9,
+          "T8": 9.8,
+          "T9": 9.9,
+          "T10": 9.9
+        }
+      },
+      {
+        "plot": "Ô 3",
+        "plantNo": 9,
+        "values": {
+          "T4": 5.9,
+          "T5": 7.8,
+          "T6": null,
+          "T7": null,
+          "T8": null,
+          "T9": null,
+          "T10": null
+        }
+      },
+      {
+        "plot": "Ô 3",
+        "plantNo": 10,
+        "values": {
+          "T4": 5.2,
+          "T5": 6.6,
+          "T6": 8.4,
+          "T7": 9.6,
+          "T8": 10.4,
+          "T9": 10.5,
+          "T10": 10.5
+        }
+      }
+    ]
+  }
+}
